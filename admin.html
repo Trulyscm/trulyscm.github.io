@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soạn bài cho mục Projects</title>
+<style>
+:root{--font:Arial,Helvetica,sans-serif;--accent:#42B0D5;--accent-deep:#0b6a89;--ink:#10242c;--muted:#46595f;--paper:#ffffff;--tint:#eaf6fb;--line:#cde4ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--font)}
+.wrap{max-width:900px;margin:0 auto;padding:24px}
+header{border-bottom:2px solid var(--accent);margin-bottom:24px;padding-bottom:12px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px}
+.note{color:var(--muted)}
+a{color:var(--accent-deep)}
+label{display:block;font-weight:700;margin:16px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+button,.btn{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button:hover{background:var(--accent-deep)}
+button.alt{background:var(--paper);color:var(--ink);border:1px solid var(--accent)}
+button.alt:hover{background:var(--tint)}
+button.danger{background:var(--paper);color:#9b1c1c;border:1px solid #d9a3a3}
+:focus-visible{outline:3px solid var(--accent-deep);outline-offset:2px}
+.posts{border-top:1px solid var(--line)}
+.post{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.post b{flex:1;min-width:0;overflow-wrap:anywhere}
+.post span{color:var(--muted);font-size:12px}
+.post button{padding:4px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.preview{border:1px dashed var(--accent);border-radius:4px;padding:12px 16px;margin-top:8px;background:var(--tint)}
+.preview h2{border:0;padding:0;margin:16px 0 8px;font-size:15px}
+.preview img{max-width:100%;height:auto;border-radius:4px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.thumbbox img{max-width:160px;height:auto;border-radius:4px;display:block;margin-top:8px}
+.steps li{margin-bottom:8px}
+code{background:var(--tint);padding:1px 4px;border-radius:2px}
+#msg{margin-top:12px;font-weight:700;color:var(--accent-deep)}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.post{flex-wrap:wrap}}
+</style>
+<script src="posts.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Soạn bài cho mục Projects</h1>
+  <p class="note">Trang này chỉ là công cụ soạn bài chạy ngay trong trình duyệt của bạn. Người xem website không thể đăng hay sửa bài từ đây. Bài chỉ xuất hiện trên website sau khi bạn tải gói cập nhật lên host (xem hướng dẫn ở cuối trang).</p>
+</header>
+
+<h2>Các bài hiện có</h2>
+<div class="posts" id="list"></div>
+
+<h2 id="formTitle">Bài viết mới</h2>
+<label for="title">Tiêu đề</label>
+<input type="text" id="title" autocomplete="off">
+<div class="row">
+  <div><label for="date">Ngày đăng</label><input type="date" id="date"></div>
+  <div><label for="tag">Chủ đề <span class="hint">(ví dụ: Project, Knowledge)</span></label><input type="text" id="tag" autocomplete="off"></div>
+  <div><label for="pic">Ảnh minh họa <span class="hint">(tùy chọn)</span></label><input type="file" id="pic" accept="image/*"></div>
+</div>
+<div class="thumbbox" id="picInfo"></div>
+<label for="summary">Tóm tắt <span class="hint">(hiện ở danh sách; mỗi lần xuống dòng là một dòng riêng)</span></label>
+<textarea id="summary" rows="3"></textarea>
+<label for="body">Nội dung đầy đủ <span class="hint">(hiện khi người xem bấm vào bài)</span></label>
+<textarea id="body" rows="14"></textarea>
+<div class="tools">
+  <input type="file" id="bodyPic" accept="image/*" hidden>
+  <button type="button" class="alt" id="insertPic">Chèn ảnh vào nội dung</button>
+  <span class="hint">Cách trình bày: dòng trống = đoạn mới; <code>## Tiêu đề nhỏ</code>; <code>- gạch đầu dòng</code>; <code>**chữ đậm**</code>; <code>*chữ nghiêng*</code>; <code>[chữ](https://liên-kết)</code></span>
+</div>
+<label>Xem trước nội dung</label>
+<div class="preview" id="preview"></div>
+<div class="bar">
+  <button type="button" id="save">Lưu bài viết</button>
+  <button type="button" class="alt" id="reset">Bài mới / hủy chỉnh sửa</button>
+</div>
+<div id="msg" role="status"></div>
+
+<h2>Đưa bài lên website</h2>
+<p>Sau khi lưu xong các bài, bấm nút dưới đây để tải gói cập nhật. Gói gồm <code>posts.js</code> và các ảnh mới (đã tự thu nhỏ).</p>
+<div class="bar">
+  <button type="button" id="zip">Tải gói cập nhật (.zip)</button>
+  <button type="button" class="alt" id="jsOnly">Chỉ tải posts.js</button>
+</div>
+<ol class="steps">
+  <li>Giải nén tệp .zip vừa tải.</li>
+  <li>Vào kho (repository) website trên GitHub, bấm <b>Add file</b>, chọn <b>Upload files</b>.</li>
+  <li>Kéo thả tệp <code>posts.js</code> và thư mục <code>images</code> vừa giải nén vào, rồi bấm <b>Commit changes</b>. Tệp <code>posts.js</code> mới sẽ thay thế tệp cũ.</li>
+  <li>Đợi 1 đến 2 phút rồi tải lại website để thấy bài mới. Nên tải gói cập nhật trước khi đóng trang này, vì bài chưa tải lên sẽ mất khi đóng.</li>
+</ol>
+</div>
+
+<script>
+let posts=(Array.isArray(window.PROJECT_POSTS)?window.PROJECT_POSTS:[]).map(p=>Object.assign({slug:"",title:"",date:"",tag:"",summary:"",thumb:"",image:"",body:""},p));
+const pending=new Map();   /* path -> Blob (new pictures not yet on the website) */
+let editing=null, cur={thumb:"",image:""}, bodyN=0;
+const $=s=>document.querySelector(s);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slugify=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0111/g,"d").replace(/\u0110/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const today=()=>new Date().toISOString().slice(0,10);
+const say=t=>{$("#msg").textContent=t;};
+
+/* same lightweight formatting as the website */
+function md(t,map){
+  const safe=u=>/^\s*javascript:/i.test(u)?"#":(map&&map.get(u))||u;
+  const inl=x=>esc(x).replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>`<img src="${safe(u)}" alt="${a}">`).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>`<a href="${safe(u)}">${a}</a>`).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  return String(t||"").split(/\n{2,}/).map(b=>{b=b.trim(); if(!b) return "";
+    if(/^##\s/.test(b)) return "<h2>"+inl(b.replace(/^##\s+/,""))+"</h2>";
+    const ls=b.split("\n"); if(ls.every(l=>/^[-*]\s/.test(l))) return "<ul>"+ls.map(l=>"<li>"+inl(l.replace(/^[-*]\s+/,""))+"</li>").join("")+"</ul>";
+    return "<p>"+inl(b).replace(/\n/g,"<br>")+"</p>";}).join("");
+}
+const urls=new Map();
+function urlFor(path){ if(!pending.has(path)) return null; if(!urls.has(path)) urls.set(path,URL.createObjectURL(pending.get(path))); return urls.get(path); }
+function preview(){
+  const m=new Map(); pending.forEach((b,p)=>m.set(p,urlFor(p)));
+  $("#preview").innerHTML=md($("#body").value,m)||'<span class="hint">Nội dung sẽ hiện ở đây.</span>';
+}
+async function shrink(file,max,q){
+  const bmp=await createImageBitmap(file); const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+  const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,"image/jpeg",q));
+}
+function renderList(){
+  const L=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+  $("#list").innerHTML=L.length?L.map(p=>`<div class="post"><b>${esc(p.title)}</b><span>${esc(p.date)}, ${esc(p.tag)}</span><button type="button" class="alt" data-edit="${esc(p.slug)}">Sửa</button><button type="button" class="danger" data-del="${esc(p.slug)}">Xóa</button></div>`).join(""):'<p class="note">Chưa có bài nào.</p>';
+}
+function showPic(){
+  const src=cur.thumb||cur.image; const u=urlFor(src)||src;
+  $("#picInfo").innerHTML=src?`<img src="${esc(u)}" alt=""><label style="font-weight:400;margin-top:8px"><input type="checkbox" id="rmPic"> Bỏ ảnh minh họa này</label>`:"";
+}
+function resetForm(){
+  editing=null; cur={thumb:"",image:""}; $("#formTitle").textContent="Bài viết mới";
+  $("#title").value=""; $("#date").value=today(); $("#tag").value="Project"; $("#summary").value=""; $("#body").value=""; $("#pic").value="";
+  showPic(); preview();
+}
+function fill(slug){
+  const p=posts.find(x=>x.slug===slug); if(!p) return;
+  editing=slug; cur={thumb:p.thumb,image:p.image}; $("#formTitle").textContent="Sửa bài: "+p.title;
+  $("#title").value=p.title; $("#date").value=p.date; $("#tag").value=p.tag; $("#summary").value=p.summary; $("#body").value=p.body; $("#pic").value="";
+  showPic(); preview(); $("#title").scrollIntoView({behavior:"smooth",block:"center"}); say("");
+}
+async function save(){
+  const title=$("#title").value.trim(); if(!title){ say("Hãy nhập tiêu đề."); $("#title").focus(); return; }
+  const btn=$("#save"); btn.disabled=true; say("Đang xử lý ảnh và lưu bài...");
+  try{ await doSave(title); } catch(err){ say("Không lưu được: "+err.message); } finally{ btn.disabled=false; }
+}
+async function doSave(title){
+  let slug=editing;
+  if(!slug){ const base=slugify(title)||"post"; slug=base; let i=2; while(posts.some(p=>p.slug===slug)) slug=base+"-"+(i++); }
+  let {thumb,image}=cur; const rm=$("#rmPic"); if(rm&&rm.checked){ thumb=""; image=""; }
+  const f=$("#pic").files[0];
+  if(f){ const id=Date.now().toString(36);
+    image=`images/posts/${slug}-${id}.jpg`; thumb=`images/posts/${slug}-${id}-thumb.jpg`;
+    pending.set(image,await shrink(f,2000,.85)); pending.set(thumb,await shrink(f,640,.82)); }
+  const post={slug,title,date:$("#date").value||today(),tag:$("#tag").value.trim()||"Project",summary:$("#summary").value.trim(),thumb,image,body:$("#body").value.trim()};
+  const i=posts.findIndex(p=>p.slug===slug); if(i>=0) posts[i]=post; else posts.push(post);
+  renderList(); resetForm(); say("Đã lưu bài \""+title+"\". Nhớ tải gói cập nhật để đưa bài lên website.");
+}
+function postsJs(){
+  const L=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+  return "/* Projects data. Created by admin.html. */\nwindow.PROJECT_POSTS = "+JSON.stringify(L,null,2)+";\n";
+}
+function download(name,blob){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  const enc=new TextEncoder(), parts=[], cd=[]; let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name), crc=crc32(f.bytes), n=f.bytes.length;
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,n,true); h.setUint32(22,n,true); h.setUint16(26,nm.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.bytes);
+    const c=new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,n,true); c.setUint32(24,n,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+n;
+  }
+  const size=cd.reduce((s,x)=>s+x.length,0);
+  const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,size,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+async function exportZip(){
+  const used=new Set(); posts.forEach(p=>{ [p.image,p.thumb].forEach(x=>x&&used.add(x)); (p.body.match(/images\/posts\/[^)\s]+/g)||[]).forEach(x=>used.add(x)); });
+  const files=[{name:"posts.js",bytes:new TextEncoder().encode(postsJs())}];
+  for(const [path,blob] of pending){ if(used.has(path)) files.push({name:path,bytes:new Uint8Array(await blob.arrayBuffer())}); }
+  download("projects-update.zip",makeZip(files)); say("Đã tải gói cập nhật gồm "+files.length+" tệp.");
+}
+
+$("#list").addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit]"), dl=e.target.closest("[data-del]");
+  if(ed) fill(ed.dataset.edit);
+  if(dl){ const p=posts.find(x=>x.slug===dl.dataset.del); if(p && confirm("Xóa bài \""+p.title+"\"?")){ posts=posts.filter(x=>x!==p); if(editing===p.slug) resetForm(); renderList(); say("Đã xóa. Nhớ tải gói cập nhật để website cập nhật theo."); } }
+});
+$("#save").onclick=save; $("#reset").onclick=()=>{resetForm(); say("");};
+$("#zip").onclick=exportZip; $("#jsOnly").onclick=()=>download("posts.js",new Blob([postsJs()],{type:"text/javascript"}));
+$("#body").addEventListener("input",preview);
+$("#insertPic").onclick=()=>$("#bodyPic").click();
+$("#bodyPic").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const base=slugify($("#title").value)||"post", path=`images/posts/${base}-body-${Date.now().toString(36)}-${++bodyN}.jpg`;
+  pending.set(path,await shrink(f,1600,.85));
+  const ta=$("#body"), a=ta.selectionStart, b=ta.selectionEnd, ins=`\n\n![](${path})\n\n`;
+  ta.value=ta.value.slice(0,a)+ins+ta.value.slice(b); ta.selectionStart=ta.selectionEnd=a+ins.length; e.target.value=""; preview(); ta.focus();
+};
+$("#pic").addEventListener("change",async e=>{ const f=e.target.files[0]; if(f){ const t=await shrink(f,320,.8); const u=URL.createObjectURL(t); $("#picInfo").innerHTML=`<img src="${u}" alt="">`; } });
+renderList(); resetForm();
+</script>
+</body>
+</html>
