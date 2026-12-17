@@ -16,8 +16,8 @@ window.PROJECT_POSTS = [
     "date": "2026-11-29",
     "tag": "achievement",
     "summary": "Another milestone achieved! We successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh). Combining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers.",
-    "thumb": "images/posts/my-first-project-mxrmpuqb-thumb.jpg",
-    "image": "images/posts/my-first-project-mxrmpuqb.jpg",
+    "thumb": "images/posts/my-first-project-mxrmzpiw-thumb.jpg",
+    "image": "images/posts/my-first-project-mxrmzpiw.jpg",
     "body": "**Another milestone achieved!**\nWe successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh).\nCombining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers."
   },
   {
