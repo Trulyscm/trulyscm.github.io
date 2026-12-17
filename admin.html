@@ -279,10 +279,19 @@ async function exportZip(){
 
 /* ---------- publish straight to GitHub ---------- */
 const LS="projectsAdminGh", uploaded=new Set();
-const cfg=()=>({owner:$("#ghOwner").value.trim(),repo:$("#ghRepo").value.trim(),branch:$("#ghBranch").value.trim()||"main",token:$("#ghToken").value.trim()});
+/* Accepts a plain name or a pasted address such as https://github.com/owner/repo(.git) in either box. */
+function parseRepo(owner,repo){
+  const m=s=>String(s).trim().match(/github\.com[\/:]+([^\/\s]+)\/([^\/\s?#]+)/i);
+  const a=m(repo)||m(owner);
+  if(a){ owner=a[1]; repo=a[2]; }
+  repo=String(repo).trim().replace(/\.git$/i,"").replace(/^\/+|\/+$/g,"");
+  owner=String(owner).trim().replace(/^@/,"").replace(/^\/+|\/+$/g,"");
+  return {owner,repo};
+}
+const cfg=()=>{ const r=parseRepo($("#ghOwner").value,$("#ghRepo").value); return {owner:r.owner,repo:r.repo,branch:$("#ghBranch").value.trim()||"main",token:$("#ghToken").value.trim()}; };
 function loadCfg(){ try{ const c=JSON.parse(localStorage.getItem(LS)||"{}"); $("#ghOwner").value=c.owner||""; $("#ghRepo").value=c.repo||""; $("#ghBranch").value=c.branch||"main"; $("#ghToken").value=c.token||""; $("#ghRemember").checked=!!c.token; $("#autoPub").checked=c.auto!==false; }catch(e){} }
 function storeCfg(){ try{ const c=cfg(); const o={owner:c.owner,repo:c.repo,branch:c.branch,auto:$("#autoPub").checked}; if($("#ghRemember").checked) o.token=c.token; localStorage.setItem(LS,JSON.stringify(o)); }catch(e){} }
-["ghOwner","ghRepo","ghBranch","ghToken","ghRemember","autoPub"].forEach(id=>$("#"+id).addEventListener("change",storeCfg));
+["ghOwner","ghRepo","ghBranch","ghToken","ghRemember","autoPub"].forEach(id=>$("#"+id).addEventListener("change",()=>{ const r=parseRepo($("#ghOwner").value,$("#ghRepo").value); $("#ghOwner").value=r.owner; $("#ghRepo").value=r.repo; storeCfg(); }));
 async function gh(method,path,body){
   const c=cfg(), url=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`+(method==="GET"?`?ref=${encodeURIComponent(c.branch)}`:"");
   const r=await fetch(url,{method,headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
@@ -293,7 +302,7 @@ async function gh(method,path,body){
 const blobB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=()=>rej(f.error);f.readAsDataURL(b);});
 function strB64(t){ const u=new TextEncoder().encode(t); let s=""; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s); }
 function usedImages(){ const used=new Set(); posts.forEach(p=>{ [p.image,p.thumb].forEach(x=>x&&used.add(x)); (p.body.match(/images\/posts\/[^)\s]+/g)||[]).forEach(x=>used.add(x)); }); return used; }
-function ghError(e){ return e.status===401?"Token không đúng hoặc đã hết hạn.":e.status===403?"Token chưa có quyền ghi. Cần quyền Contents: Read and write.":e.status===404?"Không tìm thấy repository hoặc nhánh, hoặc token không có quyền với repository này.":e.message; }
+function ghError(e){ return e.status===401?"Token không đúng hoặc đã hết hạn.":e.status===403?"Token chưa có quyền ghi. Cần quyền Contents: Read and write.":e.status===404?"Không tìm thấy repository. Hãy kiểm tra: (1) ô Tên repository chỉ ghi tên, ví dụ trulyscm.github.io, không dán cả địa chỉ; (2) tên nhánh đúng (thường là main); (3) token đã được cấp quyền cho đúng repository này với Contents: Read and write.":e.message; }
 function ready(){ const c=cfg(); return c.owner&&c.repo&&c.token; }
 async function publish(){
   if(!ready()){ say("Hãy nhập cài đặt GitHub (tài khoản, repository, token) ở mục Đăng tự động."); $("#ghBox").open=true; return false; }
