@@ -12,13 +12,13 @@ window.PROJECT_POSTS = [
   },
   {
     "slug": "my-first-project",
-    "title": "A project I completed",
-    "date": "2026-11-15",
-    "tag": "Project",
-    "summary": "Describe the goal and the outcome of the project in a sentence or two.",
-    "thumb": "",
-    "image": "",
-    "body": "Background, your role, approach and results."
+    "title": "Driving intermodal excellence: Container Barge-Truck combined operations Haiphong - Bac Ninh",
+    "date": "2026-11-29",
+    "tag": "achievement",
+    "summary": "Another milestone achieved! We successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh). Combining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers.",
+    "thumb": "images/posts/my-first-project-mxrmpuqb-thumb.jpg",
+    "image": "images/posts/my-first-project-mxrmpuqb.jpg",
+    "body": "**Another milestone achieved!**\nWe successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh).\nCombining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers."
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
