@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soạn bài cho mục Projects</title>
+<style>
+:root{--font:Arial,Helvetica,sans-serif;--accent:#42B0D5;--accent-deep:#0b6a89;--ink:#10242c;--muted:#46595f;--paper:#ffffff;--tint:#eaf6fb;--line:#cde4ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--font)}
+.wrap{max-width:900px;margin:0 auto;padding:24px}
+header{border-bottom:2px solid var(--accent);margin-bottom:24px;padding-bottom:12px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px}
+.note{color:var(--muted)}
+a{color:var(--accent-deep)}
+label{display:block;font-weight:700;margin:16px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+button,.btn{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:8px 16px;cursor:pointer}
+button:hover{background:var(--accent-deep)}
+button.alt{background:var(--paper);color:var(--ink);border:1px solid var(--accent)}
+button.alt:hover{background:var(--tint)}
+button.danger{background:var(--paper);color:#9b1c1c;border:1px solid #d9a3a3}
+:focus-visible{outline:3px solid var(--accent-deep);outline-offset:2px}
+.posts{border-top:1px solid var(--line)}
+.post{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.post b{flex:1;min-width:0;overflow-wrap:anywhere}
+.post span{color:var(--muted);font-size:12px}
+.post button{padding:4px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.preview{border:1px dashed var(--accent);border-radius:4px;padding:12px 16px;margin-top:8px;background:var(--tint)}
+.preview h2{border:0;padding:0;margin:16px 0 8px;font-size:15px}
+.preview img{max-width:100%;height:auto;border-radius:4px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.thumbbox img{max-width:160px;height:auto;border-radius:4px;display:block;margin-top:8px}
+.steps li{margin-bottom:8px}
+code{background:var(--tint);padding:1px 4px;border-radius:2px}
+#msg{margin-top:12px;font-weight:700;color:var(--accent-deep)}
+.icard{border:1px solid var(--line);border-radius:4px;padding:12px 16px;margin-bottom:16px}
+.icard h3{font-size:14px;margin:0 0 4px}
+.icard .spec{color:var(--muted);font-size:12px;margin:0 0 8px}
+.icard canvas{display:block;max-width:100%;height:auto;background:repeating-conic-gradient(#e6eef2 0 25%,#fff 0 50%) 0 0/16px 16px;border:1px solid var(--line);margin-top:8px}
+.icard canvas[hidden]{display:none}
+.icard canvas.round{border-radius:50%;width:160px;height:160px}
+.icard .sl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:8px;max-width:420px}
+.icard .sl label{margin:0;font-weight:400}
+.icard .smsg{margin-top:8px;font-weight:700;color:var(--accent-deep)}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.post{flex-wrap:wrap}}
+</style>
+<script src="posts.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Soạn bài cho mục Projects</h1>
+  <p class="note">Trang này chỉ là công cụ soạn bài chạy ngay trong trình duyệt của bạn. Người xem website không thể đăng hay sửa bài từ đây. Bài chỉ xuất hiện trên website sau khi bạn tải gói cập nhật lên host (xem hướng dẫn ở cuối trang).</p>
+</header>
+
+<h2>Các bài hiện có</h2>
+<div class="posts" id="list"></div>
+
+<h2 id="formTitle">Bài viết mới</h2>
+<label for="title">Tiêu đề</label>
+<input type="text" id="title" autocomplete="off">
+<div class="row">
+  <div><label for="date">Ngày đăng</label><input type="date" id="date"></div>
+  <div><label for="tag">Chủ đề <span class="hint">(ví dụ: Project, Knowledge)</span></label><input type="text" id="tag" autocomplete="off"></div>
+  <div><label for="pic">Ảnh minh họa <span class="hint">(tùy chọn)</span></label><input type="file" id="pic" accept="image/*"></div>
+</div>
+<div class="thumbbox" id="picInfo"></div>
+<label for="summary">Tóm tắt <span class="hint">(hiện ở danh sách; mỗi lần xuống dòng là một dòng riêng)</span></label>
+<textarea id="summary" rows="3"></textarea>
+<label for="body">Nội dung đầy đủ <span class="hint">(hiện khi người xem bấm vào bài)</span></label>
+<div class="tools" id="fmt">
+  <button type="button" class="alt" data-w="**|**" title="Chọn chữ rồi bấm để in đậm"><b>B</b> Đậm</button>
+  <button type="button" class="alt" data-w="*|*" title="Chọn chữ rồi bấm để in nghiêng"><i>I</i> Nghiêng</button>
+  <button type="button" class="alt" data-p="## ">Tiêu đề nhỏ</button>
+  <button type="button" class="alt" data-p="- ">Gạch đầu dòng</button>
+  <button type="button" class="alt" id="mkLink">Liên kết</button>
+</div>
+<textarea id="body" rows="14"></textarea>
+<div class="tools">
+  <input type="file" id="bodyPic" accept="image/*" hidden>
+  <button type="button" class="alt" id="insertPic">Chèn ảnh vào nội dung</button>
+  <span class="hint">Chọn chữ rồi bấm nút Đậm hoặc Nghiêng, hoặc tự gõ: <code>**chữ đậm**</code>, <code>*chữ nghiêng*</code>, <code>## Tiêu đề nhỏ</code>, <code>- gạch đầu dòng</code>. Dòng trống tạo đoạn mới. Phần Tóm tắt cũng dùng được <code>**đậm**</code> và <code>*nghiêng*</code>.</span>
+</div>
+<label>Xem trước nội dung</label>
+<div class="preview" id="preview"></div>
+<div class="bar">
+  <button type="button" id="save">Lưu bài viết</button>
+  <button type="button" class="alt" id="reset">Bài mới / hủy chỉnh sửa</button>
+</div>
+<div id="msg" role="status"></div>
+
+<h2>Đăng tự động lên website (GitHub)</h2>
+<p>Khi đã nhập cài đặt dưới đây, mỗi lần bấm "Lưu bài viết" (hoặc "Xóa") bài sẽ được đẩy thẳng lên GitHub, bạn không cần tải hay tải lên tệp thủ công. Website cập nhật sau khoảng 1 đến 2 phút, là thời gian GitHub Pages tự dựng lại trang.</p>
+<details id="ghBox">
+  <summary><b>Cài đặt kết nối GitHub</b> <span class="hint">(chỉ nhập một lần)</span></summary>
+  <div class="row" style="margin-top:8px">
+    <div><label for="ghOwner">Tên tài khoản GitHub</label><input type="text" id="ghOwner" autocomplete="off"></div>
+    <div><label for="ghRepo">Tên repository</label><input type="text" id="ghRepo" autocomplete="off"></div>
+    <div><label for="ghBranch">Nhánh</label><input type="text" id="ghBranch" value="main" autocomplete="off"></div>
+  </div>
+  <label for="ghToken">Mã truy cập (token)</label>
+  <input type="password" id="ghToken" autocomplete="off">
+  <label style="font-weight:400"><input type="checkbox" id="ghRemember"> Ghi nhớ token trên trình duyệt này (không nên chọn trên máy dùng chung)</label>
+  <label style="font-weight:400"><input type="checkbox" id="autoPub" checked> Tự động đăng lên website sau khi lưu hoặc xóa bài</label>
+  <p class="hint" style="margin-top:12px">Cách tạo token: GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token. Ở <b>Repository access</b> chọn <b>Only select repositories</b> và chọn đúng repository của website. Ở <b>Permissions</b> mở <b>Repository permissions</b>, đặt <b>Contents</b> là <b>Read and write</b>. Token chỉ nằm trong trình duyệt của bạn, không được lưu vào website.</p>
+</details>
+<div class="bar">
+  <button type="button" id="publish">Đăng lên website ngay</button>
+  <button type="button" class="alt" id="pull">Tải danh sách bài mới nhất từ GitHub</button>
+</div>
+<h2>Hình ảnh của trang web (logo, ảnh cover, ảnh đại diện)</h2>
+<p>Chọn ảnh mới, trang này tự thu nhỏ và cắt đúng kích thước cần dùng, rồi đăng lên website bằng cùng kết nối GitHub ở trên. Website tự dùng ảnh mới, không cần sửa <code>index.html</code>. Ảnh được xử lý ngay trong trình duyệt của bạn.</p>
+
+<div class="icard" data-k="logo">
+  <h3>Logo ở đầu trang</h3>
+  <p class="spec">Hiển thị cao 38 px (cũng dùng làm biểu tượng nhỏ trước tên mỗi mục). Ảnh được thu về cao 76 px, giữ nguyên tỉ lệ và nền trong suốt. Nên dùng ảnh PNG.</p>
+  <input type="file" accept="image/*" class="ifile">
+  <canvas width="2" height="2" hidden></canvas>
+  <div class="bar"><button type="button" class="ipub" disabled>Đăng logo lên website</button><button type="button" class="alt idl" disabled>Tải gói thủ công (.zip)</button><button type="button" class="alt ireset">Quay về logo mặc định</button></div>
+  <div class="smsg" role="status"></div>
+</div>
+
+<div class="icard" data-k="cover">
+  <h3>Ảnh cover</h3>
+  <p class="spec">Hiển thị trong khung xanh ở đầu trang, tỉ lệ 16:5 (ngang, dẹt). Ảnh được cắt đúng tỉ lệ này và thu về 2000 x 625 px. Kéo thanh để chọn phần ảnh giữ lại.</p>
+  <input type="file" accept="image/*" class="ifile">
+  <div class="sl">
+    <label>Phóng to</label><input type="range" class="iz" min="1" max="3" step="0.01" value="1">
+    <label>Ngang</label><input type="range" class="ix" min="0" max="1" step="0.01" value="0.5">
+    <label>Dọc</label><input type="range" class="iy" min="0" max="1" step="0.01" value="0.5">
+  </div>
+  <canvas width="2000" height="625" hidden></canvas>
+  <div class="bar"><button type="button" class="ipub" disabled>Đăng ảnh cover lên website</button><button type="button" class="alt idl" disabled>Tải gói thủ công (.zip)</button><button type="button" class="alt ireset">Quay về ảnh mặc định</button></div>
+  <div class="smsg" role="status"></div>
+</div>
+
+<div class="icard" data-k="avatar">
+  <h3>Ảnh đại diện (hình tròn)</h3>
+  <p class="spec">Hiển thị hình tròn trong khung Profile. Ảnh được cắt vuông và thu về 400 x 400 px. Kéo thanh để đưa khuôn mặt vào giữa.</p>
+  <input type="file" accept="image/*" class="ifile">
+  <div class="sl">
+    <label>Phóng to</label><input type="range" class="iz" min="1" max="3" step="0.01" value="1">
+    <label>Ngang</label><input type="range" class="ix" min="0" max="1" step="0.01" value="0.5">
+    <label>Dọc</label><input type="range" class="iy" min="0" max="1" step="0.01" value="0.5">
+  </div>
+  <canvas class="round" width="400" height="400" hidden></canvas>
+  <div class="bar"><button type="button" class="ipub" disabled>Đăng ảnh đại diện lên website</button><button type="button" class="alt idl" disabled>Tải gói thủ công (.zip)</button><button type="button" class="alt ireset">Quay về chữ viết tắt mặc định</button></div>
+  <div class="smsg" role="status"></div>
+</div>
+
+<h2>Hoặc đưa bài lên thủ công</h2>
+<p>Nếu chưa muốn dùng đăng tự động, bấm nút dưới đây để tải gói cập nhật. Gói gồm <code>posts.js</code> và các ảnh mới (đã tự thu nhỏ).</p>
+<div class="bar">
+  <button type="button" id="zip">Tải gói cập nhật (.zip)</button>
+  <button type="button" class="alt" id="jsOnly">Chỉ tải posts.js</button>
+</div>
+<ol class="steps">
+  <li>Giải nén tệp .zip vừa tải.</li>
+  <li>Vào kho (repository) website trên GitHub, bấm <b>Add file</b>, chọn <b>Upload files</b>.</li>
+  <li>Kéo thả tệp <code>posts.js</code> và thư mục <code>images</code> vừa giải nén vào, rồi bấm <b>Commit changes</b>. Tệp <code>posts.js</code> mới sẽ thay thế tệp cũ.</li>
+  <li>Đợi 1 đến 2 phút rồi tải lại website để thấy bài mới. Nên tải gói cập nhật trước khi đóng trang này, vì bài chưa tải lên sẽ mất khi đóng.</li>
+</ol>
+</div>
+
+<script>
+let posts=(Array.isArray(window.PROJECT_POSTS)?window.PROJECT_POSTS:[]).map(p=>Object.assign({slug:"",title:"",date:"",tag:"",summary:"",thumb:"",image:"",body:""},p));
+const pending=new Map();   /* path -> Blob (new pictures not yet on the website) */
+let editing=null, cur={thumb:"",image:""}, bodyN=0;
+const $=s=>document.querySelector(s);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slugify=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0111/g,"d").replace(/\u0110/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const today=()=>new Date().toISOString().slice(0,10);
+const say=t=>{$("#msg").textContent=t;};
+
+/* same lightweight formatting as the website */
+function mdi(x,map){
+  const keep=[], hold=h=>"\u0000"+(keep.push(h)-1)+"\u0000";
+  const safe=u=>/^\s*javascript:/i.test(u)?"#":((map&&map.get(u))||u);
+  let s=String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>hold(`<img class="zoom" src="${safe(u)}" alt="${a}">`))
+     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>hold(`<a href="${safe(u)}" rel="noopener">${a}</a>`));
+  s=s.replace(/&lt;(b|strong)&gt;([\s\S]*?)&lt;\/\1&gt;/gi,"<strong>$2</strong>")
+     .replace(/&lt;(i|em)&gt;([\s\S]*?)&lt;\/\1&gt;/gi,"<em>$2</em>")
+     .replace(/\*\*\*\s*([^*]+?)\s*\*\*\*/g,"<strong><em>$1</em></strong>")
+     .replace(/\*\*\s*([^*]+?)\s*\*\*/g,"<strong>$1</strong>")
+     .replace(/(^|[^\w])__\s*([^_]+?)\s*__(?!\w)/g,"$1<strong>$2</strong>")
+     .replace(/\*\s*([^*\s][^*]*?)\s*\*/g,"<em>$1</em>")
+     .replace(/(^|[^\w])_\s*([^_]+?)\s*_(?!\w)/g,"$1<em>$2</em>");
+  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>keep[i]);
+}
+function md(t,map){
+  return String(t||"").replace(/\r\n?/g,"\n").split(/\n{2,}/).map(b=>{b=b.trim(); if(!b) return "";
+    if(/^##\s/.test(b)) return "<h2>"+mdi(b.replace(/^##\s+/,""),map)+"</h2>";
+    const ls=b.split("\n"); if(ls.every(l=>/^[-*]\s/.test(l))) return "<ul>"+ls.map(l=>"<li>"+mdi(l.replace(/^[-*]\s+/,""),map)+"</li>").join("")+"</ul>";
+    return "<p>"+mdi(b,map).replace(/\n/g,"<br>")+"</p>";}).join("");
+}
+const urls=new Map();
+function urlFor(path){ if(!pending.has(path)) return null; if(!urls.has(path)) urls.set(path,URL.createObjectURL(pending.get(path))); return urls.get(path); }
+function preview(){
+  const m=new Map(); pending.forEach((b,p)=>m.set(p,urlFor(p)));
+  $("#preview").innerHTML=md($("#body").value,m)||'<span class="hint">Nội dung sẽ hiện ở đây.</span>';
+}
+async function shrink(file,max,q){
+  const bmp=await createImageBitmap(file); const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+  const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,"image/jpeg",q));
+}
+function renderList(){
+  const L=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+  $("#list").innerHTML=L.length?L.map(p=>`<div class="post"><b>${esc(p.title)}</b><span>${esc(p.date)}, ${esc(p.tag)}</span><button type="button" class="alt" data-edit="${esc(p.slug)}">Sửa</button><button type="button" class="danger" data-del="${esc(p.slug)}">Xóa</button></div>`).join(""):'<p class="note">Chưa có bài nào.</p>';
+}
+function showPic(){
+  const src=cur.thumb||cur.image; const u=urlFor(src)||src;
+  $("#picInfo").innerHTML=src?`<img src="${esc(u)}" alt=""><label style="font-weight:400;margin-top:8px"><input type="checkbox" id="rmPic"> Bỏ ảnh minh họa này</label>`:"";
+}
+function resetForm(){
+  editing=null; cur={thumb:"",image:""}; $("#formTitle").textContent="Bài viết mới";
+  $("#title").value=""; $("#date").value=today(); $("#tag").value="Project"; $("#summary").value=""; $("#body").value=""; $("#pic").value="";
+  showPic(); preview();
+}
+function fill(slug){
+  const p=posts.find(x=>x.slug===slug); if(!p) return;
+  editing=slug; cur={thumb:p.thumb,image:p.image}; $("#formTitle").textContent="Sửa bài: "+p.title;
+  $("#title").value=p.title; $("#date").value=p.date; $("#tag").value=p.tag; $("#summary").value=p.summary; $("#body").value=p.body; $("#pic").value="";
+  showPic(); preview(); $("#title").scrollIntoView({behavior:"smooth",block:"center"}); say("");
+}
+async function save(){
+  const title=$("#title").value.trim(); if(!title){ say("Hãy nhập tiêu đề."); $("#title").focus(); return; }
+  const btn=$("#save"); btn.disabled=true; say("Đang xử lý ảnh và lưu bài...");
+  try{ await doSave(title); } catch(err){ say("Không lưu được: "+err.message); } finally{ btn.disabled=false; }
+}
+async function doSave(title){
+  let slug=editing;
+  if(!slug){ const base=slugify(title)||"post"; slug=base; let i=2; while(posts.some(p=>p.slug===slug)) slug=base+"-"+(i++); }
+  let {thumb,image}=cur; const rm=$("#rmPic"); if(rm&&rm.checked){ thumb=""; image=""; }
+  const f=$("#pic").files[0];
+  if(f){ const id=Date.now().toString(36);
+    image=`images/posts/${slug}-${id}.jpg`; thumb=`images/posts/${slug}-${id}-thumb.jpg`;
+    pending.set(image,await shrink(f,2000,.85)); pending.set(thumb,await shrink(f,640,.82)); }
+  const post={slug,title,date:$("#date").value||today(),tag:$("#tag").value.trim()||"Project",summary:$("#summary").value.trim(),thumb,image,body:$("#body").value.trim()};
+  const i=posts.findIndex(p=>p.slug===slug); if(i>=0) posts[i]=post; else posts.push(post);
+  renderList(); resetForm(); await afterChange("Đã lưu bài \""+title+"\".");
+}
+function postsJs(){
+  const L=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
+  return "/* Projects data. Created by admin.html. */\nwindow.PROJECT_POSTS = "+JSON.stringify(L,null,2)+";\n";
+}
+function download(name,blob){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  const enc=new TextEncoder(), parts=[], cd=[]; let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name), crc=crc32(f.bytes), n=f.bytes.length;
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,n,true); h.setUint32(22,n,true); h.setUint16(26,nm.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nm,f.bytes);
+    const c=new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,n,true); c.setUint32(24,n,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm); off+=30+nm.length+n;
+  }
+  const size=cd.reduce((s,x)=>s+x.length,0);
+  const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,size,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+async function exportZip(){
+  const used=new Set(); posts.forEach(p=>{ [p.image,p.thumb].forEach(x=>x&&used.add(x)); (p.body.match(/images\/posts\/[^)\s]+/g)||[]).forEach(x=>used.add(x)); });
+  const files=[{name:"posts.js",bytes:new TextEncoder().encode(postsJs())}];
+  for(const [path,blob] of pending){ if(used.has(path)) files.push({name:path,bytes:new Uint8Array(await blob.arrayBuffer())}); }
+  download("projects-update.zip",makeZip(files)); say("Đã tải gói cập nhật gồm "+files.length+" tệp.");
+}
+
+/* ---------- publish straight to GitHub ---------- */
+const LS="projectsAdminGh", uploaded=new Set();
+const cfg=()=>({owner:$("#ghOwner").value.trim(),repo:$("#ghRepo").value.trim(),branch:$("#ghBranch").value.trim()||"main",token:$("#ghToken").value.trim()});
+function loadCfg(){ try{ const c=JSON.parse(localStorage.getItem(LS)||"{}"); $("#ghOwner").value=c.owner||""; $("#ghRepo").value=c.repo||""; $("#ghBranch").value=c.branch||"main"; $("#ghToken").value=c.token||""; $("#ghRemember").checked=!!c.token; $("#autoPub").checked=c.auto!==false; }catch(e){} }
+function storeCfg(){ try{ const c=cfg(); const o={owner:c.owner,repo:c.repo,branch:c.branch,auto:$("#autoPub").checked}; if($("#ghRemember").checked) o.token=c.token; localStorage.setItem(LS,JSON.stringify(o)); }catch(e){} }
+["ghOwner","ghRepo","ghBranch","ghToken","ghRemember","autoPub"].forEach(id=>$("#"+id).addEventListener("change",storeCfg));
+async function gh(method,path,body){
+  const c=cfg(), url=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`+(method==="GET"?`?ref=${encodeURIComponent(c.branch)}`:"");
+  const r=await fetch(url,{method,headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok && !(method==="GET" && r.status===404)){ const e=new Error(j.message||("HTTP "+r.status)); e.status=r.status; throw e; }
+  return {status:r.status,json:j};
+}
+const blobB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=()=>rej(f.error);f.readAsDataURL(b);});
+function strB64(t){ const u=new TextEncoder().encode(t); let s=""; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s); }
+function usedImages(){ const used=new Set(); posts.forEach(p=>{ [p.image,p.thumb].forEach(x=>x&&used.add(x)); (p.body.match(/images\/posts\/[^)\s]+/g)||[]).forEach(x=>used.add(x)); }); return used; }
+function ghError(e){ return e.status===401?"Token không đúng hoặc đã hết hạn.":e.status===403?"Token chưa có quyền ghi. Cần quyền Contents: Read and write.":e.status===404?"Không tìm thấy repository hoặc nhánh, hoặc token không có quyền với repository này.":e.message; }
+function ready(){ const c=cfg(); return c.owner&&c.repo&&c.token; }
+async function publish(){
+  if(!ready()){ say("Hãy nhập cài đặt GitHub (tài khoản, repository, token) ở mục Đăng tự động."); $("#ghBox").open=true; return false; }
+  const c=cfg(); const btn=$("#publish"); btn.disabled=true; say("Đang đăng lên GitHub...");
+  try{
+    const used=usedImages();
+    for(const [path,blob] of pending){ if(!used.has(path)||uploaded.has(path)) continue;
+      await gh("PUT",path,{message:"Add image "+path,content:await blobB64(blob),branch:c.branch}); uploaded.add(path); }
+    for(let attempt=0;;attempt++){
+      const cur=await gh("GET","posts.js"); const sha=cur.status===200?cur.json.sha:undefined;
+      try{ await gh("PUT","posts.js",{message:"Update projects",content:strB64(postsJs()),branch:c.branch,sha}); break; }
+      catch(e){ if(attempt<1 && (e.status===409||e.status===422)) continue; throw e; }
+    }
+    say("Đã đăng lên GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+". Website sẽ cập nhật sau khoảng 1 đến 2 phút."); return true;
+  }catch(e){ say("Không đăng được: "+ghError(e)); return false; }
+  finally{ btn.disabled=false; }
+}
+async function pull(){
+  if(!ready()){ say("Hãy nhập cài đặt GitHub trước."); $("#ghBox").open=true; return; }
+  say("Đang tải danh sách từ GitHub...");
+  try{
+    const r=await gh("GET","posts.js"); if(r.status!==200){ say("Chưa có posts.js trên GitHub."); return; }
+    const txt=new TextDecoder().decode(Uint8Array.from(atob(r.json.content.replace(/\s/g,"")),ch=>ch.charCodeAt(0)));
+    const i=txt.indexOf("[",txt.indexOf("PROJECT_POSTS")), j=txt.lastIndexOf("]");
+    posts=JSON.parse(txt.slice(i,j+1)).map(p=>Object.assign({slug:"",title:"",date:"",tag:"",summary:"",thumb:"",image:"",body:""},p));
+    renderList(); resetForm(); say("Đã tải "+posts.length+" bài từ GitHub.");
+  }catch(e){ say("Không tải được: "+ghError(e)); }
+}
+async function afterChange(msg){ if($("#autoPub").checked && ready()){ say(msg+" Đang đăng lên website..."); await publish(); } else say(msg+" Nhớ đăng lên website (nút bên dưới) hoặc tải gói cập nhật."); }
+
+$("#list").addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit]"), dl=e.target.closest("[data-del]");
+  if(ed) fill(ed.dataset.edit);
+  if(dl){ const p=posts.find(x=>x.slug===dl.dataset.del); if(p && confirm("Xóa bài \""+p.title+"\"?")){ posts=posts.filter(x=>x!==p); if(editing===p.slug) resetForm(); renderList(); afterChange("Đã xóa bài."); } }
+});
+$("#save").onclick=save; $("#reset").onclick=()=>{resetForm(); say("");};
+$("#zip").onclick=exportZip; $("#jsOnly").onclick=()=>download("posts.js",new Blob([postsJs()],{type:"text/javascript"}));
+$("#body").addEventListener("input",preview);
+$("#fmt").addEventListener("click",e=>{
+  const bt=e.target.closest("button"); if(!bt) return; const ta=$("#body"); const a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b);
+  if(bt.dataset.w){ const [l,r]=bt.dataset.w.split("|"); const txt=sel||"chữ cần nhấn mạnh"; ta.value=v.slice(0,a)+l+txt+r+v.slice(b); ta.selectionStart=a+l.length; ta.selectionEnd=a+l.length+txt.length; }
+  else if(bt.dataset.p){ const ls=v.lastIndexOf("\n",a-1)+1; ta.value=v.slice(0,ls)+bt.dataset.p+v.slice(ls); ta.selectionStart=ta.selectionEnd=b+bt.dataset.p.length; }
+  else if(bt.id==="mkLink"){ const u=prompt("Dán địa chỉ liên kết (https://...)"); if(!u) return; const txt=sel||"chữ liên kết"; ta.value=v.slice(0,a)+"["+txt+"]("+u+")"+v.slice(b); ta.selectionStart=ta.selectionEnd=a+txt.length+u.length+4; }
+  ta.focus(); preview();
+});
+$("#insertPic").onclick=()=>$("#bodyPic").click();
+$("#bodyPic").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const base=slugify($("#title").value)||"post", path=`images/posts/${base}-body-${Date.now().toString(36)}-${++bodyN}.jpg`;
+  pending.set(path,await shrink(f,1600,.85));
+  const ta=$("#body"), a=ta.selectionStart, b=ta.selectionEnd, ins=`\n\n![](${path})\n\n`;
+  ta.value=ta.value.slice(0,a)+ins+ta.value.slice(b); ta.selectionStart=ta.selectionEnd=a+ins.length; e.target.value=""; preview(); ta.focus();
+};
+$("#pic").addEventListener("change",async e=>{ const f=e.target.files[0]; if(f){ const t=await shrink(f,320,.8); const u=URL.createObjectURL(t); $("#picInfo").innerHTML=`<img src="${u}" alt="">`; } });
+
+/* ---------- site pictures: logo, cover, avatar ---------- */
+const SPEC={
+  logo:  {path:"images/site/logo.png",   type:"image/png",  q:1,   h:76,  maxW:600},
+  cover: {path:"images/site/cover.jpg",  type:"image/jpeg", q:.86, w:2000, h:625},
+  avatar:{path:"images/site/avatar.jpg", type:"image/jpeg", q:.88, w:400,  h:400}
+};
+const IMG={};   /* k -> {bmp} */
+function drawSite(k){
+  const sp=SPEC[k], st=IMG[k], card=document.querySelector(`.icard[data-k="${k}"]`), cv=card.querySelector("canvas"); if(!st) return;
+  const bw=st.bmp.width, bh=st.bmp.height, x=cv.getContext("2d");
+  if(k==="logo"){
+    const h=sp.h, w=Math.max(1,Math.min(sp.maxW,Math.round(bw*h/bh)));
+    cv.width=w; cv.height=h; x.clearRect(0,0,w,h); x.imageSmoothingQuality="high"; x.drawImage(st.bmp,0,0,w,h); return;
+  }
+  const z=+card.querySelector(".iz").value, fx=+card.querySelector(".ix").value, fy=+card.querySelector(".iy").value;
+  cv.width=sp.w; cv.height=sp.h;
+  const sc=Math.max(sp.w/bw,sp.h/bh)*z, dw=bw*sc, dh=bh*sc;
+  x.fillStyle="#fff"; x.fillRect(0,0,sp.w,sp.h); x.imageSmoothingQuality="high";
+  x.drawImage(st.bmp,-(dw-sp.w)*fx,-(dh-sp.h)*fy,dw,dh);
+}
+function siteMsg(k,t){ document.querySelector(`.icard[data-k="${k}"] .smsg`).textContent=t; }
+function siteBlob(k){ const cv=document.querySelector(`.icard[data-k="${k}"] canvas`); return new Promise(r=>cv.toBlob(r,SPEC[k].type,SPEC[k].q)); }
+document.querySelectorAll(".icard").forEach(card=>{
+  const k=card.dataset.k, cv=card.querySelector("canvas"), pub=card.querySelector(".ipub"), dl=card.querySelector(".idl");
+  let raf=0; const redraw=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>drawSite(k)); };
+  card.querySelector(".ifile").addEventListener("change",async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{ IMG[k]={bmp:await createImageBitmap(f)}; }catch(err){ siteMsg(k,"Không đọc được ảnh này. Hãy chọn tệp JPG, PNG hoặc WebP."); return; }
+    card.querySelectorAll(".iz,.ix,.iy").forEach((r,i)=>r.value=i===0?1:.5);
+    cv.hidden=false; pub.disabled=false; dl.disabled=false; drawSite(k); siteMsg(k,"Đã xử lý ảnh. Xem trước bên dưới, bấm Đăng lên website khi ưng ý.");
+  });
+  card.querySelectorAll(".iz,.ix,.iy").forEach(r=>r.addEventListener("input",redraw));
+  pub.onclick=()=>sitePublish(k);
+  dl.onclick=()=>siteZip(k);
+  card.querySelector(".ireset").onclick=()=>siteReset(k);
+});
+async function readSiteJs(){
+  const r=await gh("GET","site.js"); if(r.status!==200) return {sha:undefined,data:{}};
+  try{ const t=new TextDecoder().decode(Uint8Array.from(atob(r.json.content.replace(/\s/g,"")),ch=>ch.charCodeAt(0)));
+    const o=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1)); return {sha:r.json.sha,data:o&&typeof o==="object"?o:{}}; }
+  catch(e){ return {sha:r.json.sha,data:{}}; }
+}
+const siteJs=d=>"/* Pictures chosen in admin.html. Do not edit by hand. */\nwindow.SITE_IMAGES = "+JSON.stringify(d,null,2)+";\n";
+async function putSite(patch){
+  const c=cfg();
+  for(let attempt=0;;attempt++){
+    const cur=await readSiteJs(); const data=Object.assign({},cur.data,patch);
+    try{ await gh("PUT","site.js",{message:"Update site pictures",content:strB64(siteJs(data)),branch:c.branch,sha:cur.sha}); return; }
+    catch(e){ if(attempt<1 && (e.status===409||e.status===422)) continue; throw e; }
+  }
+}
+async function sitePublish(k){
+  if(!ready()){ siteMsg(k,"Hãy nhập cài đặt GitHub (tài khoản, repository, token) ở mục Đăng tự động phía trên."); $("#ghBox").open=true; return; }
+  const btn=document.querySelector(`.icard[data-k="${k}"] .ipub`); btn.disabled=true; siteMsg(k,"Đang đăng lên GitHub..."); const c=cfg(), sp=SPEC[k];
+  try{
+    const blob=await siteBlob(k), ex=await gh("GET",sp.path);
+    await gh("PUT",sp.path,{message:"Update site picture "+k,content:await blobB64(blob),branch:c.branch,sha:ex.status===200?ex.json.sha:undefined});
+    await putSite({[k]:sp.path+"?v="+Date.now()});
+    siteMsg(k,"Đã đăng lúc "+new Date().toLocaleTimeString("vi-VN")+". Website sẽ hiện ảnh mới sau khoảng 1 đến 2 phút (nhấn Ctrl+F5 nếu chưa thấy đổi).");
+  }catch(e){ siteMsg(k,"Không đăng được: "+ghError(e)); }
+  finally{ btn.disabled=false; }
+}
+async function siteReset(k){
+  if(!ready()){ siteMsg(k,"Hãy nhập cài đặt GitHub ở mục Đăng tự động phía trên."); $("#ghBox").open=true; return; }
+  if(!confirm("Quay về ảnh mặc định cho mục này?")) return;
+  siteMsg(k,"Đang cập nhật...");
+  try{ await putSite({[k]:""}); siteMsg(k,"Đã quay về mặc định. Website sẽ cập nhật sau khoảng 1 đến 2 phút."); }
+  catch(e){ siteMsg(k,"Không cập nhật được: "+ghError(e)); }
+}
+async function siteZip(k){
+  const sp=SPEC[k], blob=await siteBlob(k);
+  const files=[{name:sp.path,bytes:new Uint8Array(await blob.arrayBuffer())},{name:"site.js",bytes:new TextEncoder().encode(siteJs({[k]:sp.path+"?v="+Date.now()}))}];
+  download("site-"+k+".zip",makeZip(files));
+  siteMsg(k,"Đã tải gói gồm ảnh và site.js. Lưu ý: site.js trong gói chỉ chứa ảnh này, nên nếu bạn đã đổi các ảnh khác thì hãy dùng nút Đăng lên website thay vì tải thủ công.");
+}
+$("#publish").onclick=publish; $("#pull").onclick=pull; loadCfg();
+renderList(); resetForm();
+</script>
+</body>
+</html>
