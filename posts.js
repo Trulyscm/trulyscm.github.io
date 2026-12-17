@@ -1,8 +1,4 @@
-/* Projects data. This file is created by admin.html (open it in your browser,
-   write posts, then download the update package). You can also edit it by hand.
-   Fields: slug, title, date (YYYY-MM-DD), tag, summary, thumb, image, body.
-   Body format: blank line = new paragraph, "## " = sub-heading, "- " = bullet,
-   **bold**, *italic*, [text](https://link), ![](images/posts/photo.jpg) = picture. */
+/* Projects data. Created by admin.html. */
 window.PROJECT_POSTS = [
   {
     "slug": "my-first-article",
@@ -23,5 +19,15 @@ window.PROJECT_POSTS = [
     "thumb": "",
     "image": "",
     "body": "Background, your role, approach and results."
+  },
+  {
+    "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
+    "title": "Project: the 1st dedicated container block train service Vietnam to Europe",
+    "date": "2021-07-24",
+    "tag": "Achievement",
+    "summary": "The service was urgently introduced as an agile intermodal alternative to bypass severe COVID-19 supply chain bottlenecks, including global container shortages, warehouse overflow in Vietnam, and ocean capacity constraints.",
+    "thumb": "images/posts/project-the-1st-dedicated-container-block-train-service-vietnam-to-europe-mxri1m4m-thumb.jpg",
+    "image": "images/posts/project-the-1st-dedicated-container-block-train-service-vietnam-to-europe-mxri1m4m.jpg",
+    "body": "As North Operations team manager at Maersk Vietnam, I led a dedicated team and collaborated cross-border with Maersk China and Europe to launch the first dedicated intercontinental block train (23×40'HC) on the Hanoi–Zhengzhou–Liege corridor.\n![](images/posts/project-the-1st-dedicated-container-block-train-service-vietnam-to-europe-body-mxrhw7uf-1.jpg)\n\n**Key Operational Details**\nTo deliver a seamless end-to-end solution, we:\n**• Pre-carriage stage:** Integrated domestic truck and rail pre-carriage from factories in Ho Chi Minh City and Da Nang to the Hanoi rail terminal. Managed end-to-end customs clearance and cross-border operational process.\n**• Main carriage stage:** Operated in partnership with our vendor and oversea teams, the train traveled from Hanoi to the major rail hub in Zhengzhou, China, before connecting to the China–Europe express rail network bound directly for Liège, Belgium (passing through Kazakhstan, Russia, Belarus, Poland, and Germany).\n**• On-carriage stage:** Upon arrival in Liège, the containers were transferred to trucks for last-mile delivery to customer's distribution centers in Dourges and Rouvignies, France.\n![](images/posts/project-the-1st-dedicated-container-block-train-service-vietnam-to-europe-body-mxrhxkcg-2.jpg)\n\n**Result**\n• Faster & more reliable delivery: Reduced transit time to 28–30 days (compared to ~40 days via ocean freight) while improving end-to-end shipment visibility.\n• Scalable business impact: Successfully relieved warehouse bottlenecks for Decathlon and established intercontinental rail as a proven solution, subsequently rolled out to other customers with time-sensitive Vietnam–Europe cargo.\n\n![](images/posts/project-the-1st-dedicated-container-block-train-service-vietnam-to-europe-body-mxrhyknt-3.jpg)\n![](images/posts/project-the-1st-dedicated-container-block-train-service-vietnam-to-europe-body-mxrhyouo-4.jpg)\n\n--------------------------------------------------------------------------\n## **Media**\n- [Maersk pioneers first block train for Decathlon from Vietnam to France](https://www.maersk.com/news/articles/2021/07/22/first-block-train-for-decathlon-from-vietnam-to-france)\n- [For the first time, a train carrying containers from Vietnam to Europe directly](https://ratraco.vn/tin-trong-nuoc-2128/reviewing-the-consolidation-of-hanoi-and-saigon-railways-1258)\n- [Đoàn tàu hỏa chở container đầu tiên chạy thẳng từ Hà Nội đến Bỉ](https://tuoitre.vn/doan-tau-hoa-cho-container-dau-tien-chay-thang-tu-ha-noi-den-bi-2021072014413202.htm)"
   }
 ];
