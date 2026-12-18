@@ -1,16 +1,6 @@
 /* Projects data. Created by admin.html. */
 window.PROJECT_POSTS = [
   {
-    "slug": "my-first-article",
-    "title": "My first article title",
-    "date": "2026-12-01",
-    "tag": "Knowledge",
-    "summary": "One or two sentences that tell readers what this article covers.",
-    "thumb": "",
-    "image": "",
-    "body": "Write your article here. Use paragraphs, **bold text**, lists and pictures.\n\n## A sub-heading\n\nMore content."
-  },
-  {
     "slug": "my-first-project",
     "title": "Driving intermodal excellence: Container Barge-Truck combined operations Haiphong - Bac Ninh",
     "date": "2026-11-01",
@@ -19,6 +9,16 @@ window.PROJECT_POSTS = [
     "thumb": "images/posts/my-first-project-mxsrlrti-thumb.jpg",
     "image": "images/posts/my-first-project-mxsrlrti.jpg",
     "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh). By integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-container-barge-truck-combined-operations-haiphong-bac-ninh-body-mxsrf6lg-1.jpg)"
+  },
+  {
+    "slug": "my-first-article",
+    "title": "My project - Bringing AI into daily operations",
+    "date": "2025-10-01",
+    "tag": "achievement",
+    "summary": "In our daily operations, recording container numbers by manually typing them from photos or EIRs has long been the norm. But let’s be honest: when handling high volumes under tight deadlines, even the most careful team members can make mistakes. Just one swapped or missed letter can lead to rejected SIs, customs amendments, and unnecessary costs.",
+    "thumb": "images/posts/my-first-article-mxt7fmtm-thumb.jpg",
+    "image": "images/posts/my-first-article-mxt7fmtm.jpg",
+    "body": "In our daily operations, recording container numbers by manually typing them from photos or EIRs has long been the norm.\n*But let’s be honest: * when handling high volumes under tight deadlines, even the most careful team members can make mistakes.\nJust one swapped or missed letter can lead to SI rejection, customs amendments, and unnecessary costs.\n\nTo eliminate these risks and free up my team’s time, I researched and spearheaded a shift toward an AI-powered Optical Character Recognition (OCR) workflow.\nHere is how our new 3-step process works:\n1️⃣ **Image Capture:** Upload container photos or EIRs directly to the AI tool *(recommended AI: Gemini)*.\n2️⃣ **AI Processing:** Enter an optimized prompt instructing the AI to detect and extract the container number(s) directly to a standardized report template.\n3️⃣ **Validation:** The Operations PIC cross-checks the extracted container number(s) before final submission.\n\n**The Results & Key Benefits:**\n✅ Near-Zero Typos: Eliminates manual transcription errors.\n⏱️ Time Efficiency: Cuts data entry time by up to 80%, letting the team focus on high-value customer service.\n💰 Cost Savings: Prevents amendment fees and fines due to incorrect submission.\n📈 Scalability: Allows us to handle growing volumes without adding extra headcount.\n\n![](images/posts/my-project-bringing-ai-into-daily-operations-body-mxt7epct-1.jpg)\n\nI’m also proud to share that this initiative was then well received by the **Maersk Thailand** Operations team, who have since adopted it to improve their own operational workflow.\n\nAfter 15 years in this industry, I truly believe that embracing technology isn't about replacing people, it’s about empowering them to deliver the high quality service for our customers."
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
