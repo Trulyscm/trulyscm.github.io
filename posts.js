@@ -22,7 +22,7 @@ window.PROJECT_POSTS = [
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
-    "title": "Launched the 1st dedicated container block train service Vietnam to Europe",
+    "title": "🚂🚛 Launched the 1st dedicated container block train service Vietnam to Europe",
     "date": "2021-07-24",
     "tag": "Achievement",
     "summary": "The service was urgently introduced as an agile intermodal alternative to bypass severe COVID-19 supply chain bottlenecks, including global container shortages, warehouse overflow in Vietnam, and ocean capacity constraints.",
