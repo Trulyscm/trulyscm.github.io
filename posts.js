@@ -2,7 +2,7 @@
 window.PROJECT_POSTS = [
   {
     "slug": "my-first-project",
-    "title": "Driving intermodal excellence: Container Barge-Truck combined operations Haiphong - Bac Ninh",
+    "title": "🚢🚛 Driving intermodal excellence: Container Barge-Truck combined operation Haiphong - Bac Ninh",
     "date": "2026-11-01",
     "tag": "achievement",
     "summary": "Another milestone achieved! We successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh). Combining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers.",
