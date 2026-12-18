@@ -13,12 +13,12 @@ window.PROJECT_POSTS = [
   {
     "slug": "my-first-project",
     "title": "Driving intermodal excellence: Container Barge-Truck combined operations Haiphong - Bac Ninh",
-    "date": "2026-11-29",
+    "date": "2026-11-01",
     "tag": "achievement",
     "summary": "Another milestone achieved! We successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh). Combining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers.",
-    "thumb": "images/posts/my-first-project-mxrmzpiw-thumb.jpg",
-    "image": "images/posts/my-first-project-mxrmzpiw.jpg",
-    "body": "**Another milestone achieved!**\nWe successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh).\nCombining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers."
+    "thumb": "images/posts/my-first-project-mxsrlrti-thumb.jpg",
+    "image": "images/posts/my-first-project-mxsrlrti.jpg",
+    "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh). By integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-container-barge-truck-combined-operations-haiphong-bac-ninh-body-mxsrf6lg-1.jpg)\n\n*(Image resource: Gemadept)*"
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
