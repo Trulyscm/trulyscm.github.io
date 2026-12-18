@@ -12,7 +12,7 @@ window.PROJECT_POSTS = [
   },
   {
     "slug": "my-first-article",
-    "title": "My project - Bringing AI into daily operations",
+    "title": "Bringing AI into daily operations",
     "date": "2026-11-01",
     "tag": "achievement",
     "summary": "In our daily operations, recording container numbers by manually typing them from photos or EIRs has long been the norm. But let’s be honest: when handling high volumes under tight deadlines, even the most careful team members can make mistakes. Just one swapped or missed letter can lead to rejected SIs, customs amendments, and unnecessary costs.",
