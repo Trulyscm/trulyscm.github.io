@@ -50,18 +50,27 @@ code{background:var(--tint);padding:1px 4px;border-radius:2px}
 .icard .sl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:8px;max-width:420px}
 .icard .sl label{margin:0;font-weight:400}
 .icard .smsg{margin-top:8px;font-weight:700;color:var(--accent-deep)}
-@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.post{flex-wrap:wrap}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.span2{grid-column:span 2}
+.warn{background:#fff6e0;border:1px solid #e3c36b;border-radius:4px;padding:8px 12px;margin:12px 0}
+@media (max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}.post{flex-wrap:wrap}}
 </style>
 <script src="posts.js"></script>
+<script src="resources.js"></script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Soạn bài cho mục Projects</h1>
-  <p class="note">Trang này chỉ là công cụ soạn bài chạy ngay trong trình duyệt của bạn. Người xem website không thể đăng hay sửa bài từ đây. Bài chỉ xuất hiện trên website sau khi bạn tải gói cập nhật lên host (xem hướng dẫn ở cuối trang).</p>
+  <h1>Soạn bài cho website</h1>
+  <p class="note">Trang này là công cụ soạn bài chạy ngay trong trình duyệt của bạn, người xem website không thể đăng hay sửa bài từ đây. Chọn mục cần soạn (Projects hoặc Resources), viết bài rồi bấm Lưu. Nếu đã nhập cài đặt GitHub ở phần "Đăng tự động" bên dưới, bài được đăng lên website ngay; nếu chưa, hãy dùng gói cập nhật thủ công ở cuối trang.</p>
 </header>
+<div class="tabs" id="tabs" role="group" aria-label="Chọn mục">
+  <button type="button" class="alt" data-k="projects" aria-pressed="true">Mục Projects</button>
+  <button type="button" class="alt" data-k="resources" aria-pressed="false">Mục Resources</button>
+</div>
 
-<h2>Các bài hiện có</h2>
+<h2 id="listTitle">Các bài hiện có</h2>
 <div class="posts" id="list"></div>
 
 <h2 id="formTitle">Bài viết mới</h2>
@@ -69,10 +78,15 @@ code{background:var(--tint);padding:1px 4px;border-radius:2px}
 <input type="text" id="title" autocomplete="off">
 <div class="row">
   <div><label for="date">Ngày đăng</label><input type="date" id="date"></div>
-  <div><label for="tag">Chủ đề <span class="hint">(ví dụ: Project, Knowledge)</span></label><input type="text" id="tag" autocomplete="off"></div>
+  <div><label for="tag">Chủ đề <span class="hint" id="tagHint">(ví dụ: Project, Knowledge)</span></label><input type="text" id="tag" autocomplete="off"></div>
   <div><label for="pic">Ảnh minh họa <span class="hint">(tùy chọn)</span></label><input type="file" id="pic" accept="image/*"></div>
 </div>
 <div class="thumbbox" id="picInfo"></div>
+<div id="resExtra" hidden>
+  <label for="link">Tài liệu kèm theo <span class="hint">(tùy chọn: dán địa chỉ https://... hoặc chọn tệp PDF, Word, Excel... từ máy tính, tối đa 20 MB)</span></label>
+  <div class="row"><div class="span2"><input type="text" id="link" autocomplete="off" placeholder="https://..."></div><div><input type="file" id="docFile"></div></div>
+  <div class="hint" id="docInfo"></div>
+</div>
 <label for="summary">Tóm tắt <span class="hint">(hiện ở danh sách; mỗi lần xuống dòng là một dòng riêng)</span></label>
 <textarea id="summary" rows="3"></textarea>
 <label for="body">Nội dung đầy đủ <span class="hint">(hiện khi người xem bấm vào bài)</span></label>
@@ -157,21 +171,32 @@ code{background:var(--tint);padding:1px 4px;border-radius:2px}
 </div>
 
 <h2>Hoặc đưa bài lên thủ công</h2>
-<p>Nếu chưa muốn dùng đăng tự động, bấm nút dưới đây để tải gói cập nhật. Gói gồm <code>posts.js</code> và các ảnh mới (đã tự thu nhỏ).</p>
+<p>Nếu chưa muốn dùng đăng tự động, bấm nút dưới đây để tải gói cập nhật của mục đang chọn. Gói gồm tệp dữ liệu (<code>posts.js</code> cho Projects, <code>resources.js</code> cho Resources) cùng các ảnh và tệp mới.</p>
 <div class="bar">
   <button type="button" id="zip">Tải gói cập nhật (.zip)</button>
-  <button type="button" class="alt" id="jsOnly">Chỉ tải posts.js</button>
+  <button type="button" class="alt" id="jsOnly">Chỉ tải tệp dữ liệu (.js)</button>
 </div>
 <ol class="steps">
   <li>Giải nén tệp .zip vừa tải.</li>
   <li>Vào kho (repository) website trên GitHub, bấm <b>Add file</b>, chọn <b>Upload files</b>.</li>
-  <li>Kéo thả tệp <code>posts.js</code> và thư mục <code>images</code> vừa giải nén vào, rồi bấm <b>Commit changes</b>. Tệp <code>posts.js</code> mới sẽ thay thế tệp cũ.</li>
+  <li>Kéo thả tệp <code>.js</code> và các thư mục (<code>images</code>, <code>files</code>) vừa giải nén vào, rồi bấm <b>Commit changes</b>. Tệp <code>.js</code> mới sẽ thay thế tệp cũ cùng tên, vì vậy hãy chắc chắn trang này đang chứa đầy đủ bài hiện có (bấm "Tải danh sách bài mới nhất từ GitHub" trước khi soạn).</li>
   <li>Đợi 1 đến 2 phút rồi tải lại website để thấy bài mới. Nên tải gói cập nhật trước khi đóng trang này, vì bài chưa tải lên sẽ mất khi đóng.</li>
 </ol>
 </div>
 
 <script>
-let posts=(Array.isArray(window.PROJECT_POSTS)?window.PROJECT_POSTS:[]).map(p=>Object.assign({slug:"",title:"",date:"",tag:"",summary:"",thumb:"",image:"",body:""},p));
+/* Two sections share this editor. Each has its own data file, so Projects and Resources never overwrite each other. */
+const COLS={
+  projects:{label:"Projects",file:"posts.js",v:"PROJECT_POSTS",dir:"images/posts/",tag:"Project",hint:"(ví dụ: Project, Knowledge)"},
+  resources:{label:"Resources",file:"resources.js",v:"RESOURCE_POSTS",dir:"images/resources/",tag:"Guides",hint:"(ví dụ: Guides, Templates, Reports)"}
+};
+const norm=p=>Object.assign({slug:"",title:"",date:"",tag:"",summary:"",thumb:"",image:"",body:"",link:""},p);
+const lists={projects:(Array.isArray(window.PROJECT_POSTS)?window.PROJECT_POSTS:[]).map(norm),resources:(Array.isArray(window.RESOURCE_POSTS)?window.RESOURCE_POSTS:[]).map(norm)};
+let colKey="projects", posts=lists.projects;
+const deleted=new Set();   /* "section:slug" of posts you deleted in this page, so a publish does not bring them back */
+const touched=new Set();   /* "section:slug" of posts you created or edited in this page: only these are written over what is on the website */
+const col=()=>COLS[colKey];
+const setPosts=a=>{ posts=a; lists[colKey]=a; };
 const pending=new Map();   /* path -> Blob (new pictures not yet on the website) */
 let editing=null, cur={thumb:"",image:""}, bodyN=0;
 const $=s=>document.querySelector(s);
@@ -223,14 +248,14 @@ function showPic(){
   $("#picInfo").innerHTML=src?`<img src="${esc(u)}" alt=""><label style="font-weight:400;margin-top:8px"><input type="checkbox" id="rmPic"> Bỏ ảnh minh họa này</label>`:"";
 }
 function resetForm(){
-  editing=null; cur={thumb:"",image:""}; $("#formTitle").textContent="Bài viết mới";
-  $("#title").value=""; $("#date").value=today(); $("#tag").value="Project"; $("#summary").value=""; $("#body").value=""; $("#pic").value="";
+  editing=null; cur={thumb:"",image:""}; $("#formTitle").textContent="Bài viết mới ("+col().label+")";
+  $("#title").value=""; $("#date").value=today(); $("#tag").value=col().tag; $("#summary").value=""; $("#body").value=""; $("#pic").value=""; $("#link").value=""; $("#docFile").value=""; $("#docInfo").textContent="";
   showPic(); preview();
 }
 function fill(slug){
   const p=posts.find(x=>x.slug===slug); if(!p) return;
   editing=slug; cur={thumb:p.thumb,image:p.image}; $("#formTitle").textContent="Sửa bài: "+p.title;
-  $("#title").value=p.title; $("#date").value=p.date; $("#tag").value=p.tag; $("#summary").value=p.summary; $("#body").value=p.body; $("#pic").value="";
+  $("#title").value=p.title; $("#date").value=p.date; $("#tag").value=p.tag; $("#summary").value=p.summary; $("#body").value=p.body; $("#pic").value=""; $("#link").value=p.link||""; $("#docFile").value=""; $("#docInfo").textContent=/^files\//.test(p.link||"")?"Đang dùng tệp: "+p.link.split("/").pop():"";
   showPic(); preview(); $("#title").scrollIntoView({behavior:"smooth",block:"center"}); say("");
 }
 async function save(){
@@ -244,15 +269,20 @@ async function doSave(title){
   let {thumb,image}=cur; const rm=$("#rmPic"); if(rm&&rm.checked){ thumb=""; image=""; }
   const f=$("#pic").files[0];
   if(f){ const id=Date.now().toString(36);
-    image=`images/posts/${slug}-${id}.jpg`; thumb=`images/posts/${slug}-${id}-thumb.jpg`;
+    image=`${col().dir}${slug}-${id}.jpg`; thumb=`${col().dir}${slug}-${id}-thumb.jpg`;
     pending.set(image,await shrink(f,2000,.85)); pending.set(thumb,await shrink(f,640,.82)); }
-  const post={slug,title,date:$("#date").value||today(),tag:$("#tag").value.trim()||"Project",summary:$("#summary").value.trim(),thumb,image,body:$("#body").value.trim()};
+  let link=colKey==="resources"?$("#link").value.trim():"";
+  if(link && !/^(https?:\/\/|files\/)/i.test(link)) throw new Error("Địa chỉ tài liệu phải bắt đầu bằng https:// hoặc http://");
+  const post={slug,title,date:$("#date").value||today(),tag:$("#tag").value.trim()||col().tag,summary:$("#summary").value.trim(),thumb,image,body:$("#body").value.trim()};
+  if(colKey==="resources") post.link=link;
   const i=posts.findIndex(p=>p.slug===slug); if(i>=0) posts[i]=post; else posts.push(post);
+  touched.add(colKey+":"+slug); deleted.delete(colKey+":"+slug);
   renderList(); resetForm(); await afterChange("Đã lưu bài \""+title+"\".");
 }
 function postsJs(){
   const L=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
-  return "/* Projects data. Created by admin.html. */\nwindow.PROJECT_POSTS = "+JSON.stringify(L,null,2)+";\n";
+  const out=L.map(p=>{ const q=Object.assign({},p); if(colKey!=="resources") delete q.link; return q; });
+  return "/* "+col().label+" data. Created by admin.html. */\nwindow."+col().v+" = "+JSON.stringify(out,null,2)+";\n";
 }
 function download(name,blob){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
 const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
@@ -271,10 +301,10 @@ function makeZip(files){
   return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:"application/zip"});
 }
 async function exportZip(){
-  const used=new Set(); posts.forEach(p=>{ [p.image,p.thumb].forEach(x=>x&&used.add(x)); (p.body.match(/images\/posts\/[^)\s]+/g)||[]).forEach(x=>used.add(x)); });
-  const files=[{name:"posts.js",bytes:new TextEncoder().encode(postsJs())}];
+  const used=usedImages();
+  const files=[{name:col().file,bytes:new TextEncoder().encode(postsJs())}];
   for(const [path,blob] of pending){ if(used.has(path)) files.push({name:path,bytes:new Uint8Array(await blob.arrayBuffer())}); }
-  download("projects-update.zip",makeZip(files)); say("Đã tải gói cập nhật gồm "+files.length+" tệp.");
+  download(col().label.toLowerCase()+"-update.zip",makeZip(files)); say("Đã tải gói cập nhật gồm "+files.length+" tệp.");
 }
 
 /* ---------- publish straight to GitHub ---------- */
@@ -301,8 +331,22 @@ async function gh(method,path,body){
 }
 const blobB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=()=>rej(f.error);f.readAsDataURL(b);});
 function strB64(t){ const u=new TextEncoder().encode(t); let s=""; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s); }
-function usedImages(){ const used=new Set(); posts.forEach(p=>{ [p.image,p.thumb].forEach(x=>x&&used.add(x)); (p.body.match(/images\/posts\/[^)\s]+/g)||[]).forEach(x=>used.add(x)); }); return used; }
+function usedImages(){ const used=new Set(), re=new RegExp(col().dir.replace(/\//g,"\\/")+"[^)\\s]+","g"); posts.forEach(p=>{ [p.image,p.thumb,/^files\//.test(p.link||"")?p.link:""].forEach(x=>x&&used.add(x)); (p.body.match(re)||[]).forEach(x=>used.add(x)); }); return used; }
 function ghError(e){ return e.status===401?"Token không đúng hoặc đã hết hạn.":e.status===403?"Token chưa có quyền ghi. Cần quyền Contents: Read and write.":e.status===404?"Không tìm thấy repository. Hãy kiểm tra: (1) ô Tên repository chỉ ghi tên, ví dụ trulyscm.github.io, không dán cả địa chỉ; (2) tên nhánh đúng (thường là main); (3) token đã được cấp quyền cho đúng repository này với Contents: Read and write.":e.message; }
+/* Safety against losing posts. Before writing the data file, this page reads the copy that is on the website and builds the new
+   list from it: posts you did not touch stay exactly as they are on the website, posts you created or edited here are written over
+   or added, and posts you deleted here are removed. So an old or incomplete copy of admin.html can never wipe, or bring back, posts. */
+function reconcile(b64){
+  try{
+    const txt=new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,"")),ch=>ch.charCodeAt(0)));
+    const i=txt.indexOf("[",txt.indexOf(col().v)), j=txt.lastIndexOf("]"); const remote=JSON.parse(txt.slice(i,j+1));
+    const mine=new Map(posts.map(p=>[p.slug,p])), key=s=>colKey+":"+s;
+    const out=remote.filter(r=>r&&r.slug&&!deleted.has(key(r.slug))).map(r=>touched.has(key(r.slug))&&mine.has(r.slug)?mine.get(r.slug):norm(r));
+    posts.forEach(p=>{ if(touched.has(key(p.slug)) && !out.some(o=>o.slug===p.slug)) out.push(p); });
+    const added=out.filter(o=>!mine.has(o.slug)).length, dropped=posts.filter(p=>!out.some(o=>o.slug===p.slug) && !deleted.has(key(p.slug))).length;
+    setPosts(out); renderList(); return {added,dropped};
+  }catch(e){ return {added:0,dropped:0}; }
+}
 function ready(){ const c=cfg(); return c.owner&&c.repo&&c.token; }
 async function publish(){
   if(!ready()){ say("Hãy nhập cài đặt GitHub (tài khoản, repository, token) ở mục Đăng tự động."); $("#ghBox").open=true; return false; }
@@ -311,12 +355,14 @@ async function publish(){
     const used=usedImages();
     for(const [path,blob] of pending){ if(!used.has(path)||uploaded.has(path)) continue;
       await gh("PUT",path,{message:"Add image "+path,content:await blobB64(blob),branch:c.branch}); uploaded.add(path); }
+    let info={added:0,dropped:0};
     for(let attempt=0;;attempt++){
-      const cur=await gh("GET","posts.js"); const sha=cur.status===200?cur.json.sha:undefined;
-      try{ await gh("PUT","posts.js",{message:"Update projects",content:strB64(postsJs()),branch:c.branch,sha}); break; }
+      const cur=await gh("GET",col().file); const sha=cur.status===200?cur.json.sha:undefined;
+      if(cur.status===200) info=reconcile(cur.json.content);
+      try{ await gh("PUT",col().file,{message:"Update "+col().label.toLowerCase(),content:strB64(postsJs()),branch:c.branch,sha}); break; }
       catch(e){ if(attempt<1 && (e.status===409||e.status===422)) continue; throw e; }
     }
-    say("Đã đăng lên GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+". Website sẽ cập nhật sau khoảng 1 đến 2 phút."); return true;
+    say("Đã đăng lên GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+". Website sẽ cập nhật sau khoảng 1 đến 2 phút."+(info.added?" Đã giữ lại "+info.added+" bài đang có trên website mà trang này chưa có.":"")+(info.dropped?" Bỏ qua "+info.dropped+" bài cũ trong bản sao trang này vì không còn trên website.":"")); return true;
   }catch(e){ say("Không đăng được: "+ghError(e)); return false; }
   finally{ btn.disabled=false; }
 }
@@ -324,11 +370,11 @@ async function pull(){
   if(!ready()){ say("Hãy nhập cài đặt GitHub trước."); $("#ghBox").open=true; return; }
   say("Đang tải danh sách từ GitHub...");
   try{
-    const r=await gh("GET","posts.js"); if(r.status!==200){ say("Chưa có posts.js trên GitHub."); return; }
+    const r=await gh("GET",col().file); if(r.status!==200){ say("Chưa có "+col().file+" trên GitHub (mục "+col().label+" chưa có bài nào)."); return; }
     const txt=new TextDecoder().decode(Uint8Array.from(atob(r.json.content.replace(/\s/g,"")),ch=>ch.charCodeAt(0)));
-    const i=txt.indexOf("[",txt.indexOf("PROJECT_POSTS")), j=txt.lastIndexOf("]");
-    posts=JSON.parse(txt.slice(i,j+1)).map(p=>Object.assign({slug:"",title:"",date:"",tag:"",summary:"",thumb:"",image:"",body:""},p));
-    renderList(); resetForm(); say("Đã tải "+posts.length+" bài từ GitHub.");
+    const i=txt.indexOf("[",txt.indexOf(col().v)), j=txt.lastIndexOf("]");
+    setPosts(JSON.parse(txt.slice(i,j+1)).map(norm)); [...deleted,...touched].forEach(k=>{ if(k.startsWith(colKey+":")){ deleted.delete(k); touched.delete(k); } });
+    renderList(); resetForm(); say("Đã tải "+posts.length+" bài của mục "+col().label+" từ GitHub.");
   }catch(e){ say("Không tải được: "+ghError(e)); }
 }
 async function afterChange(msg){ if($("#autoPub").checked && ready()){ say(msg+" Đang đăng lên website..."); await publish(); } else say(msg+" Nhớ đăng lên website (nút bên dưới) hoặc tải gói cập nhật."); }
@@ -336,10 +382,10 @@ async function afterChange(msg){ if($("#autoPub").checked && ready()){ say(msg+"
 $("#list").addEventListener("click",e=>{
   const ed=e.target.closest("[data-edit]"), dl=e.target.closest("[data-del]");
   if(ed) fill(ed.dataset.edit);
-  if(dl){ const p=posts.find(x=>x.slug===dl.dataset.del); if(p && confirm("Xóa bài \""+p.title+"\"?")){ posts=posts.filter(x=>x!==p); if(editing===p.slug) resetForm(); renderList(); afterChange("Đã xóa bài."); } }
+  if(dl){ const p=posts.find(x=>x.slug===dl.dataset.del); if(p && confirm("Xóa bài \""+p.title+"\"?")){ setPosts(posts.filter(x=>x!==p)); deleted.add(colKey+":"+p.slug); if(editing===p.slug) resetForm(); renderList(); afterChange("Đã xóa bài."); } }
 });
 $("#save").onclick=save; $("#reset").onclick=()=>{resetForm(); say("");};
-$("#zip").onclick=exportZip; $("#jsOnly").onclick=()=>download("posts.js",new Blob([postsJs()],{type:"text/javascript"}));
+$("#zip").onclick=exportZip; $("#jsOnly").onclick=()=>download(col().file,new Blob([postsJs()],{type:"text/javascript"}));
 $("#body").addEventListener("input",preview);
 $("#fmt").addEventListener("click",e=>{
   const bt=e.target.closest("button"); if(!bt) return; const ta=$("#body"); const a=ta.selectionStart,b=ta.selectionEnd,v=ta.value,sel=v.slice(a,b);
@@ -351,7 +397,7 @@ $("#fmt").addEventListener("click",e=>{
 $("#insertPic").onclick=()=>$("#bodyPic").click();
 $("#bodyPic").onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
-  const base=slugify($("#title").value)||"post", path=`images/posts/${base}-body-${Date.now().toString(36)}-${++bodyN}.jpg`;
+  const base=slugify($("#title").value)||"post", path=`${col().dir}${base}-body-${Date.now().toString(36)}-${++bodyN}.jpg`;
   pending.set(path,await shrink(f,1600,.85));
   const ta=$("#body"), a=ta.selectionStart, b=ta.selectionEnd, ins=`\n\n![](${path})\n\n`;
   ta.value=ta.value.slice(0,a)+ins+ta.value.slice(b); ta.selectionStart=ta.selectionEnd=a+ins.length; e.target.value=""; preview(); ta.focus();
@@ -433,6 +479,26 @@ async function siteZip(k){
   download("site-"+k+".zip",makeZip(files));
   siteMsg(k,"Đã tải gói gồm ảnh và site.js. Lưu ý: site.js trong gói chỉ chứa ảnh này, nên nếu bạn đã đổi các ảnh khác thì hãy dùng nút Đăng lên website thay vì tải thủ công.");
 }
+function switchCol(k){
+  lists[colKey]=posts; colKey=k; posts=lists[k];
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k));
+  $("#listTitle").textContent="Các bài hiện có trong mục "+col().label; $("#resExtra").hidden=k!=="resources"; $("#tagHint").textContent=col().hint;
+  renderList(); resetForm(); say("");
+}
+$("#tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]"); if(!b||b.dataset.k===colKey) return;
+  if(($("#title").value||$("#summary").value||$("#body").value) && !confirm("Chuyển mục sẽ bỏ phần đang soạn dở chưa lưu. Tiếp tục?")) return;
+  switchCol(b.dataset.k);
+});
+const DOC_EXT=["pdf","doc","docx","xls","xlsx","ppt","pptx","csv","txt","rtf","odt","ods","odp","zip","png","jpg","jpeg"];
+$("#docFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return; const out=$("#docInfo");
+  const m=f.name.match(/\.([A-Za-z0-9]{1,8})$/), ext=m?m[1].toLowerCase():"";
+  if(!DOC_EXT.includes(ext)){ out.textContent="Loại tệp này chưa được hỗ trợ. Hãy chọn PDF, Word, Excel, PowerPoint, CSV, TXT, ZIP hoặc ảnh."; e.target.value=""; return; }
+  if(f.size>20*1024*1024){ out.textContent="Tệp lớn hơn 20 MB. Hãy tải tệp lên nơi khác (Google Drive...) rồi dán địa chỉ vào ô bên trên."; e.target.value=""; return; }
+  const path=`files/resources/${slugify(f.name.replace(/\.[^.]*$/,""))||"document"}-${Date.now().toString(36)}.${ext}`;
+  pending.set(path,f); $("#link").value=path; out.textContent="Đã chọn tệp: "+f.name+" ("+(f.size/1048576).toFixed(1)+" MB). Tệp được đăng cùng bài khi bạn bấm Lưu bài viết.";
+});
 $("#publish").onclick=publish; $("#pull").onclick=pull; loadCfg();
 renderList(); resetForm();
 </script>
