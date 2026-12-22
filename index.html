@@ -127,9 +127,13 @@ main{display:block}
 section{padding:56px 0 0}
 .page-head{padding:0 0 8px}
 .lead{font-size:12px;color:var(--muted);max-width:60ch;margin:0}
-.timeline{list-style:none;margin:0;padding:0 0 0 24px;border-left:3px dashed var(--accent)}
+.timeline{--lx:0px;list-style:none;margin:0;padding:0 0 0 24px;border-left:3px solid transparent;background:repeating-linear-gradient(to bottom,var(--accent) 0 6px,transparent 6px 18px) var(--lx) 0/2px 100% no-repeat border-box;background-origin:border-box}   /* the route line: 2px wide, 6px dashes with 12px gaps; its left edge sits under the left edge of the blue logo square in the section heading (--lx = how far that edge is from the heading start) */
+html[data-theme=christmas] .timeline{--lx:5px}   /* the Christmas logo has the hat to the left of the blue square */
 .timeline>li{position:relative;padding:0 0 32px 12px}
-.timeline>li::before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;background:var(--accent);border:3px solid var(--paper);border-radius:50%}
+/* route markers: a five-point star (20px tall) level with the company name; the white star behind it keeps the dashed line from touching it */
+.timeline>li::before,.timeline>li::after{content:"";position:absolute;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190.2 180.9' preserveAspectRatio='none'%3E%3Cpolygon points='95.1,0.0 117.6,69.1 190.2,69.1 131.4,111.8 153.9,180.9 95.1,138.2 36.3,180.9 58.8,111.8 0.0,69.1 72.7,69.1'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190.2 180.9' preserveAspectRatio='none'%3E%3Cpolygon points='95.1,0.0 117.6,69.1 190.2,69.1 131.4,111.8 153.9,180.9 95.1,138.2 36.3,180.9 58.8,111.8 0.0,69.1 72.7,69.1'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.timeline>li::before{left:calc(var(--lx) - 40.7px);top:-6px;width:29.4px;height:28px;background:var(--paper)}
+.timeline>li::after{left:calc(var(--lx) - 36.5px);top:-2px;width:21.03px;height:20px;background:var(--accent)}
 .when{font-size:12px;color:var(--muted)}
 .org{color:var(--accent-deep)}
 .blk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -335,10 +339,10 @@ const EXPERIENCE = [
     {title:"(1) Customs clearance Assistant Manager (On-site leader for such provinces Ha Nam, Nam Dinh, Ninh Binh, Thanh Hoa)", when:"2008-2019",
      text:"Leading customs clearance operations, managing staff and external vendors, ensuring regulatory compliance, and advising clients and internal teams on import/export customs procedures."},
     {title:"(2) Business Development Supervisor (Key accounts) - North Vietnam", when:"2019",
-     text:"Acquire new customers and roll out new shipping/ trade lanes for existing and new accounts. Track market trends and competitor activity to exploit spot business opportunities."}]}
+     text:"Acquire new customers and roll out new shipping/ trade lanes for existing and new accounts. Track market trends to exploit spot business opportunities."}]}
 ];
 
-const SKILLS = ["Skill one","Skill two","Skill three","Skill four"];
+const SKILLS = ["Customs & trade compliance","End-to-end transport & risk management","Cost control & commercial governance","Leadership, collaboration & analytics"];
 
 /* Each box is placed with "col" (1 = left, 2 = right) and "row" (1, 2, 3...).
    The right column is empty in row 1. "link" is optional. */
@@ -483,11 +487,11 @@ function home(){
       <ol class="timeline${expOpen?" open":""}" id="timeline">${EXPERIENCE.map((e,i)=>`<li${i?' class="xtra"':""}><div class="blk"><div class="blk-text"><h3 class="co">${esc(e.company)}</h3>${e.roles.map(r=>`<p class="role">${esc(r.title)} | <em>${esc(r.when)}</em></p><p class="ln">${esc(r.text)}</p>`).join("")}</div>${thumb(e.image,e.company)}</div></li>`).join("")}</ol>${EXPERIENCE.length>1?`<button type="button" class="tl-toggle" aria-controls="timeline" aria-expanded="${expOpen}">${expOpen?"show less":"show more..."}</button>`:""}</section>
       <section><h2>CERTIFICATION & TRAINING</h2>
       <div class="certgrid">${CERTIFICATES.map(c=>`<div class="cert" style="grid-column:${c.col};grid-row:${c.row}"><div class="cert-h"><strong>${esc(c.name)}</strong>${c.icon?`<span class="ci" aria-hidden="true">${esc(c.icon)}</span>`:""}</div><span>${esc(c.issuer)}</span>${c.link?`<a href="${esc(c.link)}" rel="noopener">View certificate</a>`:""}</div>`).join("")}</div></section>
-      <section><h2>SKILLS</h2><ul class="chips">${SKILLS.map(s=>`<li class="chip">${esc(s)}</li>`).join("")}</ul></section>
     </div>
   <div class="inner">
     <section id="blog"><h2>PROJECTS</h2><p class="lead">Notes, research and projects from my work in logistics.</p>
     <div style="margin-top:24px">${posts.length?"":`<p class="lead">No projects have been posted yet.</p>`}${posts.map(p=>artItem(p,"#post/"+p.slug)).join("")}</div></section>
+    <section><h2>SKILLS</h2><ul class="chips">${SKILLS.map(s=>`<li class="chip">${esc(s)}</li>`).join("")}</ul></section>
     <section id="resources"><h2>RESOURCES</h2><p class="lead">Documents and references I have collected and found useful.</p>
     ${tags.length>2?`<div class="filters" role="group" aria-label="Filter by topic">${tags.map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
     <div id="rlist" style="margin-top:24px"></div></section>
