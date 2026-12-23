@@ -1,14 +1,14 @@
 /* Projects data. Created by admin.html. */
 window.PROJECT_POSTS = [
   {
-    "slug": "my-first-project",
-    "title": "🚢🚛 Driving intermodal excellence: Container Barge-Truck combined operation Haiphong - Bac Ninh",
+    "slug": "import-to-export-empty-container-re-use",
+    "title": "💰🔄 Import to export empty container re-use",
     "date": "2026-11-01",
-    "tag": "achievement",
-    "summary": "Another milestone achieved! We successfully rolled out the **barge-and-truck solution** connecting Hai Phong Port and Tri Phuong ICD (Bac Ninh). Combining scheduled inland barge services with agile trucking operations, we delivered a resilient, cost-effective, and lower-emission transportation corridor for both import and export containers.",
-    "thumb": "images/posts/my-first-project-mxsrlrti-thumb.jpg",
-    "image": "images/posts/my-first-project-mxsrlrti.jpg",
-    "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh). By integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-container-barge-truck-combined-operations-haiphong-bac-ninh-body-mxsrf6lg-1.jpg)"
+    "tag": "Achievement",
+    "summary": "",
+    "thumb": "images/posts/import-to-export-empty-container-re-use-mxzyuqrm-thumb.jpg",
+    "image": "images/posts/import-to-export-empty-container-re-use-mxzyuqrm.jpg",
+    "body": ""
   },
   {
     "slug": "driving-intermodal-excellence-through-container-barge-truck-combined-operation",
