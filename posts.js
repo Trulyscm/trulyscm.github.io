@@ -11,6 +11,16 @@ window.PROJECT_POSTS = [
     "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh). By integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-container-barge-truck-combined-operations-haiphong-bac-ninh-body-mxsrf6lg-1.jpg)"
   },
   {
+    "slug": "driving-intermodal-excellence-through-container-barge-truck-combined-operation",
+    "title": "🚢🚛 Driving intermodal excellence through container barge-truck combined operation",
+    "date": "2026-10-29",
+    "tag": "Achievement",
+    "summary": "Another milestone achieved with North Operation team of Maersk LNS Vietnam! We successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh).",
+    "thumb": "images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-mxzy2uez-thumb.jpg",
+    "image": "images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-mxzy2uez.jpg",
+    "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh). By integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-body-mxzy2e71-2.jpg)"
+  },
+  {
     "slug": "bringing-ai-power-into-daily-operations",
     "title": "❇️💻 Bringing AI power into daily operations",
     "date": "2025-10-02",
@@ -19,16 +29,6 @@ window.PROJECT_POSTS = [
     "thumb": "images/posts/bringing-ai-power-into-daily-operations-mxzxyfy4-thumb.jpg",
     "image": "images/posts/bringing-ai-power-into-daily-operations-mxzxyfy4.jpg",
     "body": "In our daily operations, recording container numbers by manually typing them from photos or EIRs has long been the norm.\nBut let’s be honest: when handling high volumes under tight deadlines, even the most careful team members can make mistakes.\nJust one swapped or missed letter can lead to SI rejection, customs amendments, and unnecessary costs.\n\nTo eliminate these risks and free up my team’s time, I researched and spearheaded a shift toward an **AI-powered workflow.**\nHere is how our new 3-step process works:\n1️⃣ **Image Capture:** Upload container photos or EIRs directly to the AI tool (recommended AI: Gemini).\n2️⃣ **AI Processing:** Enter an optimized prompt instructing the AI to detect and extract the container number(s) directly to a standardized report template.\n3️⃣ **Validation:** The Operations PIC cross-checks the extracted container number(s) before final submission.\n\n![](images/posts/bringing-ai-into-daily-operations-body-mxzxw3gt-1.jpg)\n\n**The Results & Key Benefits:**\n✅ Near-Zero Typos: Eliminates manual transcription errors.\n⏱️ Time Efficiency: Cuts data entry time by up to 80%, letting the team focus on high-value customer service.\n💰 Cost Savings: Prevents amendment fees and fines due to incorrect submission.\n📈 Scalability: Allows us to handle growing volumes without adding extra headcount.\n\nI’m also proud to share that this initiative was then well received by the **Maersk Thailand Operations team**, who have since adopted it to improve their own operational workflow.\n\nAfter 15 years in this industry, I truly believe that embracing technology isn't about replacing people, it’s about empowering them to deliver the high quality service for our customers."
-  },
-  {
-    "slug": "my-first-article",
-    "title": "❇️💻 Bringing AI into daily operations",
-    "date": "2025-10-01",
-    "tag": "achievement",
-    "summary": "In our daily operations, recording container numbers by manually typing them from photos or EIRs has long been the norm. But let’s be honest: when handling high volumes under tight deadlines, even the most careful team members can make mistakes. Just one swapped or missed letter can lead to rejected SIs, customs amendments, and unnecessary costs.",
-    "thumb": "images/posts/my-first-article-mxt7fmtm-thumb.jpg",
-    "image": "images/posts/my-first-article-mxt7fmtm.jpg",
-    "body": "In our daily operations, recording container numbers by manually typing them from photos or EIRs has long been the norm.\n*But let’s be honest: * when handling high volumes under tight deadlines, even the most careful team members can make mistakes.\nJust one swapped or missed letter can lead to SI rejection, customs amendments, and unnecessary costs.\n\nTo eliminate these risks and free up my team’s time, I researched and spearheaded a shift toward an AI-powered Optical Character Recognition (OCR) workflow.\nHere is how our new 3-step process works:\n1️⃣ **Image Capture:** Upload container photos or EIRs directly to the AI tool *(recommended AI: Gemini)*.\n2️⃣ **AI Processing:** Enter an optimized prompt instructing the AI to detect and extract the container number(s) directly to a standardized report template.\n3️⃣ **Validation:** The Operations PIC cross-checks the extracted container number(s) before final submission.\n\n**The Results & Key Benefits:**\n✅ Near-Zero Typos: Eliminates manual transcription errors.\n⏱️ Time Efficiency: Cuts data entry time by up to 80%, letting the team focus on high-value customer service.\n💰 Cost Savings: Prevents amendment fees and fines due to incorrect submission.\n📈 Scalability: Allows us to handle growing volumes without adding extra headcount.\n\n![](images/posts/my-project-bringing-ai-into-daily-operations-body-mxt7epct-1.jpg)\n\nI’m also proud to share that this initiative was then well received by the **Maersk Thailand** Operations team, who have since adopted it to improve their own operational workflow.\n\nAfter 15 years in this industry, I truly believe that embracing technology isn't about replacing people, it’s about empowering them to deliver the high quality service for our customers."
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
