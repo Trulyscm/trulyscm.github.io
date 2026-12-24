@@ -15,10 +15,10 @@ window.PROJECT_POSTS = [
     "title": "🚢🚛 Driving intermodal excellence through container barge-truck combined operation",
     "date": "2026-10-29",
     "tag": "Achievement",
-    "summary": "Another milestone achieved with North Operation team of Maersk LNS Vietnam! We successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh).",
+    "summary": "Another milestone achieved with North Operation team of Maersk LNS Vietnam!\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh).",
     "thumb": "images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-mxzy2uez-thumb.jpg",
     "image": "images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-mxzy2uez.jpg",
-    "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh). By integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-body-mxzy2e71-2.jpg)"
+    "body": "**Another milestone achieved with North Operation team of Maersk LNS Vietnam!**\nWe successfully launched our barge-and-truck solution linking Hai Phong Port with Tri Phuong ICD (Bac Ninh).\nBy integrating scheduled inland barge services with agile last-mile trucking, we established a resilient, cost-effective, and lower-emission corridor for import and export containers, covering both Maersk and non-Maersk bookings.\n![](images/posts/driving-intermodal-excellence-through-container-barge-truck-combined-operation-body-mxzy2e71-2.jpg)"
   },
   {
     "slug": "bringing-ai-power-into-daily-operations",
@@ -35,10 +35,10 @@ window.PROJECT_POSTS = [
     "title": "🛂📦 Leveraging customs insights to drive business outcomes",
     "date": "2022-12-24",
     "tag": "Achievement",
-    "summary": "",
+    "summary": "This case study highlights our proven capability in handling complex non-refundable aid shipments for the state authorities - Vietnam Department of Peacekeeping Operations as the consignee.",
     "thumb": "images/posts/leveraging-customs-insights-to-drive-business-outcomes-my1a3lru-thumb.jpg",
     "image": "images/posts/leveraging-customs-insights-to-drive-business-outcomes-my1a3lru.jpg",
-    "body": "![](images/posts/leveraging-customs-insights-to-drive-business-outcomes-body-my19s1ls-1.jpg)"
+    "body": "This case study highlights our proven capability in handling complex non-refundable aid shipments for the state authorities - **Vietnam Department of Peacekeeping Operations** as the consignee.\nDespite major challenges including complexed customs regulations, numerous documentation, tax and inspection waiver requirements, and COVID-19 restrictions, my team & I leveraged deep practical experience to proactively resolve every bottleneck, ensuring the shipment was cleared and delivered strictly on schedule.\n![](images/posts/leveraging-customs-insights-to-drive-business-outcomes-body-my19s1ls-1.jpg)"
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
