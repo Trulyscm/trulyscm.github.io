@@ -5,10 +5,10 @@ window.PROJECT_POSTS = [
     "title": "💰🔄 Import to export empty container re-use",
     "date": "2026-11-01",
     "tag": "Achievement",
-    "summary": "",
+    "summary": "Optimizing container turnaround is key to building a resilient and cost-effective supply chain.\nOur container reuse model bridges the gap between import and export flows by swifting empty import containers directly for export stuffing.",
     "thumb": "images/posts/import-to-export-empty-container-re-use-mxzyuqrm-thumb.jpg",
     "image": "images/posts/import-to-export-empty-container-re-use-mxzyuqrm.jpg",
-    "body": ""
+    "body": "In traditional container logistics, returning an empty import container to the depot only to pick up another empty one for export creates unnecessary **costs**, **delays**, and **carbon emissions**.\nBy implementing a Container reuse model (Triangulation) reusing empty containers directly from import deliveries for export stuffing, businesses can unlock significant supply chain advantages:\n✅ **Cost Optimization:** Eliminate unnecessary empty haulage legs and reduce Lift-On/ Lift-Off (Lo/Lo) fees.\n✅ **Faster Turnaround Time:** Bypass congested port/depot gates and shorten equipment pickup lead times.\n✅ **Reduced Carbon footprint:** Minimize extra empty trucking miles, lower fuel use, reduce CO2 emissions, and directly supporting green logistics and sustainability targets.\n✅ **Enhanced equipment availability:** Secure reliable container supply right at the inland point, mitigating equipment shortages, especially during peak seasons."
   },
   {
     "slug": "bringing-ai-power-into-daily-operations",
