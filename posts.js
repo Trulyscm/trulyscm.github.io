@@ -35,10 +35,10 @@ window.PROJECT_POSTS = [
     "title": "🛂📦 Leveraging customs insights to drive business outcomes",
     "date": "2022-12-24",
     "tag": "Achievement",
-    "summary": "This case study highlights our proven capability in handling complex non-refundable aid shipments for the state authorities - Vietnam Department of Peacekeeping Operations as the consignee.",
+    "summary": "This case study highlights our proven capability in handling complex non-refundable aid shipments for for a special consignee - Vietnam Department of Peacekeeping Operations, an agency under Ministry of National Defence of Vietnam.",
     "thumb": "images/posts/leveraging-customs-insights-to-drive-business-outcomes-my1a3lru-thumb.jpg",
     "image": "images/posts/leveraging-customs-insights-to-drive-business-outcomes-my1a3lru.jpg",
-    "body": "This case study highlights our proven capability in handling complex non-refundable aid shipments for a special consignee - **Vietnam Department of Peacekeeping Operations**, an agency under Ministry of National Defence of Vietnam.\nDespite major challenges including complexed customs regulations, numerous documentation, tax and inspection waiver requirements, and COVID-19 restrictions, my team & I leveraged deep practical experience to proactively resolve every bottleneck, ensuring the shipment was cleared and delivered strictly on schedule.\n![](images/posts/leveraging-customs-insights-to-drive-business-outcomes-body-my19s1ls-1.jpg)"
+    "body": "This case study highlights our proven capability in handling complex non-refundable aid shipments for a special consignee - **Vietnam Department of Peacekeeping Operations**, an agency under Ministry of National Defence of Vietnam.\nDespite major challenges including complex regulations relating non-refundable aid management, customs clearance, tax exemptions and numerous documentation, and COVID-19 restrictions, my team & I leveraged deep practical experience to proactively resolve every bottleneck, ensuring the shipment was cleared and delivered strictly on schedule.\n![](images/posts/leveraging-customs-insights-to-drive-business-outcomes-body-my1mltkz-1.jpg)"
   },
   {
     "slug": "project-the-1st-dedicated-container-block-train-service-vietnam-to-europe",
