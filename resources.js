@@ -81,7 +81,7 @@ window.RESOURCE_POSTS = [
     "slug": "asean-wide-self-certification-guidebook",
     "title": "ASEAN-wide self-certification Guidebook",
     "date": "2020-09-20",
-    "tag": "Guides",
+    "tag": "Cost control",
     "summary": "Instead of applying to a government authority for a traditional COO form D or e-form D for every shipment, qualified businesses issue their own Origin Declaration.",
     "thumb": "images/resources/asean-wide-self-certification-guidebook-my7nesl3-thumb.jpg",
     "image": "images/resources/asean-wide-self-certification-guidebook-my7nesl3.jpg",
