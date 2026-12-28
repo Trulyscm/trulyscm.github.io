@@ -70,10 +70,10 @@ window.RESOURCE_POSTS = [
     "slug": "rui-ro-sai-sot-trong-xuat-nhap-khau",
     "title": "Rủi ro & sai sót trong xuất nhập khẩu",
     "date": "2025-11-15",
-    "tag": "Guides",
+    "tag": "Customs",
     "summary": "Nhận diện & phòng ngừa rủi ro trị giá hải quan, phân loại hàng hóa, xuất xứ và gia công, sản xuất xuất khẩu.\nĐược chia sẻ cùng tài liệu về thuế GTGT từ hội thảo của Luật Việt Nam.",
-    "thumb": "images/resources/rui-ro-sai-sot-trong-xuat-nhap-khau-my7ne2rs-thumb.jpg",
-    "image": "images/resources/rui-ro-sai-sot-trong-xuat-nhap-khau-my7ne2rs.jpg",
+    "thumb": "images/resources/rui-ro-sai-sot-trong-xuat-nhap-khau-my7mw10n-thumb.jpg",
+    "image": "images/resources/rui-ro-sai-sot-trong-xuat-nhap-khau-my7mw10n.jpg",
     "body": "Về thuế GTGT tài liệu tổng hợp và phân tích về:\n- Luật thuế GTGT số 48/2024/QH15 hiệu lực từ 1/7/2025\n- Nghị định 181/2025/NĐ-CP quy định chi tiết thi hành một số điều của Luật thuế GTGT\n- Nghị định 174/2025/NĐ-CP quy định chính sách giảm thuế GTGT theo Nghị quyết 2024/2025/QH15",
     "link": "https://drive.google.com/drive/u/0/folders/12wdZSg2svdn2IBSHaDWOkBcqTApkuh5p"
   },
