@@ -12,17 +12,6 @@ window.RESOURCE_POSTS = [
     "link": ""
   },
   {
-    "slug": "hs-code-classification-checklist",
-    "title": "HS Code Classification Checklist",
-    "date": "2026-11-28",
-    "tag": "Customs",
-    "summary": "A step-by-step checklist for classifying goods under the Harmonized System, from reading the section and chapter notes to documenting the reasoning for a future customs audit.",
-    "thumb": "",
-    "image": "",
-    "body": "Correct classification drives duty rates, licences, trade-agreement eligibility and audit exposure. Use this checklist before you declare a product for the first time.\n\n## Before you start\n\n- Collect the technical data sheet, composition and intended use.\n- Identify the product name used on the commercial invoice and the one used in the catalogue.\n\n## The steps\n\n- Read the section and chapter notes first; they can exclude a product entirely.\n- Apply the General Rules of Interpretation in order, from Rule 1 onward.\n- Check the six-digit heading, then the national extension used by the importing country.\n- Compare with binding rulings or advance classification decisions where available.\n\n## Keep the evidence\n\nRecord who classified the product, when, which notes and rules were applied and which alternatives were rejected. A short written rationale saves days during a post-clearance audit.",
-    "link": ""
-  },
-  {
     "slug": "rcep-rules-of-origin-cheat-sheet",
     "title": "RCEP Rules of Origin Cheat Sheet",
     "date": "2026-11-15",
@@ -76,6 +65,17 @@ window.RESOURCE_POSTS = [
     "image": "images/resources/rui-ro-sai-sot-trong-xuat-nhap-khau-my7vwwqi.jpg",
     "body": "Về thuế GTGT tài liệu tổng hợp và phân tích về:\n- Luật thuế GTGT số 48/2024/QH15 hiệu lực từ 1/7/2025\n- Nghị định 181/2025/NĐ-CP quy định chi tiết thi hành một số điều của Luật thuế GTGT\n- Nghị định 174/2025/NĐ-CP quy định chính sách giảm thuế GTGT theo Nghị quyết 2024/2025/QH15",
     "link": "https://drive.google.com/drive/u/0/folders/12wdZSg2svdn2IBSHaDWOkBcqTApkuh5p"
+  },
+  {
+    "slug": "hs-code-classification-checklist",
+    "title": "HS Code Classification Checklist",
+    "date": "2024-11-28",
+    "tag": "Customs",
+    "summary": "A step-by-step checklist for classifying goods under the Harmonized System, from reading the section and chapter notes to documenting the reasoning for a future customs audit.",
+    "thumb": "",
+    "image": "",
+    "body": "Correct classification drives duty rates, licences, trade-agreement eligibility and audit exposure. Use this checklist before you declare a product for the first time.\n\n## Before you start\n\n- Collect the technical data sheet, composition and intended use.\n- Identify the product name used on the commercial invoice and the one used in the catalogue.\n\n## The steps\n\n- Read the section and chapter notes first; they can exclude a product entirely.\n- Apply the General Rules of Interpretation in order, from Rule 1 onward.\n- Check the six-digit heading, then the national extension used by the importing country.\n- Compare with binding rulings or advance classification decisions where available.\n\n## Keep the evidence\n\nRecord who classified the product, when, which notes and rules were applied and which alternatives were rejected. A short written rationale saves days during a post-clearance audit.",
+    "link": "https://drive.google.com/file/d/1Z-00wET4Ujfy1Dj5SE44Cu4zVj74c6u4/view"
   },
   {
     "slug": "asean-wide-self-certification-guidebook",
