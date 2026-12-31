@@ -23,17 +23,6 @@ window.RESOURCE_POSTS = [
     "link": ""
   },
   {
-    "slug": "customs-audit-readiness-guide",
-    "title": "Customs Audit Readiness Guide",
-    "date": "2026-10-30",
-    "tag": "Customs",
-    "summary": "What to prepare before a post-clearance audit: document retention, valuation files, classification records, origin evidence and a simple internal review calendar.",
-    "thumb": "",
-    "image": "",
-    "body": "A customs audit rewards teams that can produce the right document in minutes. This guide lists what to keep and how to organise it.\n\n## Core files per shipment\n\n- Commercial invoice, packing list and transport document.\n- Customs declaration and any amendments.\n- Proof of origin and licences where applicable.\n\n## Records per product\n\n- Classification rationale and date.\n- Valuation method and any related-party adjustments.\n\n## Internal review\n\nSchedule a quarterly sample check of declarations against source documents, log the findings and close each action with an owner and a date.",
-    "link": ""
-  },
-  {
     "slug": "container-freight-cost-model",
     "title": "Container Freight Cost Model",
     "date": "2026-10-12",
@@ -76,6 +65,17 @@ window.RESOURCE_POSTS = [
     "image": "",
     "body": "Correct classification drives duty rates, licences, trade-agreement eligibility and audit exposure. Use this checklist before you declare a product for the first time.\n\n## Before you start\n\n- Collect the technical data sheet, composition and intended use.\n- Identify the product name used on the commercial invoice and the one used in the catalogue.\n\n## The steps\n\n- Read the section and chapter notes first; they can exclude a product entirely.\n- Apply the General Rules of Interpretation in order, from Rule 1 onward.\n- Check the six-digit heading, then the national extension used by the importing country.\n- Compare with binding rulings or advance classification decisions where available.\n\n## Keep the evidence\n\nRecord who classified the product, when, which notes and rules were applied and which alternatives were rejected. A short written rationale saves days during a post-clearance audit.",
     "link": "https://drive.google.com/file/d/1Z-00wET4Ujfy1Dj5SE44Cu4zVj74c6u4/view"
+  },
+  {
+    "slug": "customs-audit-readiness-guide",
+    "title": "Customs Audit Readiness Guide",
+    "date": "2024-03-28",
+    "tag": "Customs",
+    "summary": "What to prepare before a post-clearance audit: document retention, valuation files, classification records, origin evidence and a simple internal review calendar.",
+    "thumb": "",
+    "image": "",
+    "body": "A customs audit rewards teams that can produce the right document in minutes. This guide lists what to keep and how to organise it.\n\n## Core files per shipment\n\n- Commercial invoice, packing list and transport document.\n- Customs declaration and any amendments.\n- Proof of origin and licences where applicable.\n\n## Records per product\n\n- Classification rationale and date.\n- Valuation method and any related-party adjustments.\n\n## Internal review\n\nSchedule a quarterly sample check of declarations against source documents, log the findings and close each action with an owner and a date.",
+    "link": "https://assets.kpmg.com/content/dam/kpmgsites/vn/pdf/Event/2024/02/od-tax-and-customs-inspection-support.pdf"
   },
   {
     "slug": "asean-wide-self-certification-guidebook",
